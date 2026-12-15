@@ -4,7 +4,19 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
-  optimizeDeps: { entries: ['index.html'] },
+  optimizeDeps: {
+    entries: ['index.html'],
+    include: ['three', 'canvas-confetti', '@mediapipe/tasks-vision'],
+  },
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [{ name: 'three-core', test: /three\.core\.js$/ }],
+        },
+      },
+    },
+  },
   plugins: [
     vue(),
     {

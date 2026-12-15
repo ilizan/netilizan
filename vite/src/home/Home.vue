@@ -23,6 +23,14 @@ onUnmounted(() => document.removeEventListener('fullscreenchange', syncScreen))
     <section>
       <img src="./moon.webp" alt="" class="moon" />
       <h1>ilizan</h1>
+      <RouterLink class="christmas" :to="{ name: 'shengdan' }">
+        <img src="../shengdan/art/tree.webp" width="36" height="36" alt="" />
+        圣诞奇遇记
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 12h16m-6-6 6 6-6 6" />
+        </svg>
+      </RouterLink>
     </section>
     <aside>
       <button type="button" :title="paused ? '播放星空动画' : '暂停星空动画'" @click="paused = !paused">
@@ -62,7 +70,24 @@ h1 {
   padding-left: .055em;
   text-shadow: 0 2px 30px #9dbaf755;
 }
-aside, button { display: inline-flex; align-items: center; justify-content: center; }
+.christmas, aside, button { display: inline-flex; align-items: center; justify-content: center; }
+.christmas {
+  margin-top: clamp(14px, 3.8svh, 42px);
+  gap: 10px;
+  padding: 7px 20px 7px 12px;
+  border-radius: 28px;
+  color: #fff6de;
+  border: 1px solid #ffdf9b99;
+  background: #0b203d91;
+  box-shadow: 0 5px 22px #06173930, inset 0 0 12px #fff1c514;
+  letter-spacing: .1em;
+}
+.christmas svg { color: #ffdf99; }
+.christmas:hover { background: #0b203dd9; }
+@media (prefers-reduced-motion: no-preference) {
+  .christmas img { transition: transform .25s; }
+  .christmas:hover img { transform: rotate(-9deg) scale(1.14); }
+}
 aside { position: absolute; right: 2vw; bottom: 2vh; color: #e6eeffcc; }
 button { width: 44px; height: 44px; }
 button:hover { color: white; }

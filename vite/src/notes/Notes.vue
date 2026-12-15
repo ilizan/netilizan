@@ -6,6 +6,7 @@ import Icon from '../Icon.vue'
 import './notes.css'
 
 const route = useRoute()
+const home = import.meta.env.BASE_URL
 const page = computed(() => pages.find(item => item.id === route.query.topic) ?? pages[0])
 const expanded = ref(false)
 watch(() => route.query.topic, () => { expanded.value = false })
@@ -15,7 +16,7 @@ watch(() => route.query.topic, () => { expanded.value = false })
   <div class="notes">
     <header>
       <div class="bar">
-        <RouterLink to="/" class="brand" aria-label="ilizan 首页">ilizan</RouterLink>
+        <a :href="home" class="brand" aria-label="ilizan 首页">ilizan</a>
         <RouterLink to="/cmd" @click="expanded = false">开发笔记</RouterLink>
         <button :aria-expanded="expanded" aria-controls="directory" @click="expanded = !expanded">
           <Icon name="menu" /> 目录
