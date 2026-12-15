@@ -1,0 +1,84 @@
+.notes {
+  line-height: 1.8;
+  color: #202d46;
+
+  a { color: #235fc0; overflow-wrap: anywhere; }
+  a:hover { text-decoration: underline; }
+  button {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+  }
+  header { border-bottom: 1px solid #dfe5ef; }
+  .bar, main {
+    display: flex;
+    margin: 0 auto;
+    max-width: 1130px;
+    padding-inline: 32px;
+  }
+  .bar { height: 72px; align-items: center; font-weight: 600; }
+  .bar a { color: inherit; }
+  .brand {
+    font: 32px/1 Georgia, serif;
+    letter-spacing: .04em;
+    padding-right: 20px;
+    border-right: 1px solid #ccd5e4;
+    margin-right: 20px;
+  }
+  .bar button { display: none; margin-left: auto; }
+  main { padding-block: 48px 80px; gap: clamp(40px, 7vw, 100px); align-items: flex-start; }
+  nav {
+    display: grid;
+    width: 210px;
+    position: sticky;
+    top: 16px;
+    max-height: calc(100svh - 32px);
+    overflow-y: auto;
+  }
+  nav h2 {
+    margin: 0 12px 12px;
+    color: #687891;
+    font-size: 14px;
+  }
+  nav a {
+    padding: 8px 12px;
+    color: #424f68;
+    border-radius: 7px;
+    font-size: 15px;
+  }
+  nav a:hover, nav [aria-current=page] {
+    background: #edf4ff;
+    color: #184fa9;
+    text-decoration: none;
+  }
+  nav [aria-current=page] { font-weight: 600; }
+  .admin { margin-top: 18px; display: flex; align-items: center; gap: 8px; }
+  .admin svg, .snippet svg { width: 16px; }
+  article { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  h1 { margin: 0; font-size: clamp(27px, 4vw, 38px); line-height: 1.25; }
+  .date { color: #65728b; font-size: 14px; margin-top: 8px; }
+  article h2 { font-size: 23px; margin: 36px 0 16px; border-bottom: 1px solid #e5eaf1; padding-bottom: 8px; }
+  h3 { font-size: 16px; font-weight: 550; margin: 24px 0 8px; }
+  article img { max-width: 100%; display: block; margin: 12px 0; border-radius: 4px; }
+  .snippet {
+    display: flex;
+    background: #101f37;
+    color: #f1f6ff;
+    margin: 8px 0;
+    border-radius: 9px;
+    align-items: flex-start;
+  }
+  .snippet pre { flex: 1; overflow-x: auto; margin: 0; padding: 14px 18px; }
+  code { font: 14px/1.7 Consolas, monospace; }
+  .snippet button { padding: 16px; font-size: 12px; color: #c4d9ff; white-space: nowrap; }
+  .snippet button:hover { color: white; }
+  object { width: 100%; height: 80vh; }
+  @media (max-width: 760px) {
+    .bar, main { padding-inline: 20px; }
+    .bar { height: 60px; }
+    .bar button { display: flex; font-size: 14px; }
+    main { display: block; padding-top: 28px; }
+    nav { position: static; width: 100%; margin-bottom: 24px; max-height: none; }
+    nav:not(.expanded), main:has(nav.expanded) article { display: none; }
+  }
+}
