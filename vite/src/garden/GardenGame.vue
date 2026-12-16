@@ -9,7 +9,11 @@ import Butterfly from './Butterfly.vue'
 import DewDrop from './DewDrop.vue'
 import { labels, paints, mix } from './colors'
 
-const clips = import.meta.glob('./voice/*.mp3', { eager: true, query: '?inline', import: 'default' })
+// Keep the first three paint sounds ready for the first tap.
+const clips = {
+  ...import.meta.glob('./voice/{red,yellow,blue}.mp3', { eager: true, query: '?inline', import: 'default' }),
+  ...import.meta.glob(['./voice/*.mp3', '!./voice/{red,yellow,blue}.mp3'], { eager: true, query: '?url', import: 'default' }),
+}
 const { muted, toggle, play } = useSound('garden', clips)
 const colors = Object.keys(labels)
 const phase = ref('first')

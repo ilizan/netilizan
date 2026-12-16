@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import { createRouter, createWebHashHistory, createWebHistory, RouterView } from 'vue-router'
 import { track } from './analytics'
+import Home from './home/Home.vue'
 import './style.css'
 
 // Normalize direct visits to either static index file before matching routes.
@@ -14,7 +15,7 @@ const directNotes = location.pathname.replace(/\/$/, '') === base + 'cmd'
 const router = createRouter({
   history: directNotes ? createWebHistory(base) : createWebHashHistory(base),
   routes: [
-    { path: '/', name: 'home', component: () => import('./home/Home.vue') },
+    { path: '/', name: 'home', component: Home },
     {
       path: '/garden',
       name: 'garden',
@@ -50,8 +51,8 @@ const router = createRouter({
   scrollBehavior: () => ({ top: 0 }),
 })
 
-router.afterEach(to => {
-  document.title = to.meta.title ?? 'ilizan'
+router.afterEach((to, from, failure) => {
+  if (!failure) document.title = to.meta.title ?? 'ilizan'
 })
 router.isReady().then(() => track(router.currentRoute.value.name))
 

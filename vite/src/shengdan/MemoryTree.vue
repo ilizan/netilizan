@@ -1,6 +1,5 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
-import { createMemoryTree } from './memoryTreeScene.js'
 import StarGroup from './StarGroup.vue'
 
 const props = defineProps({ paused: Boolean })
@@ -19,6 +18,7 @@ let scene,
   moved = false
 let controller, visibility
 const inView = ref(true)
+const ready = ref(false)
 
 const wishes = [
   '愿你抬头看星星时，刚好有人陪你一起许愿。',
@@ -240,11 +240,20 @@ watch([() => props.paused, selected, inView], ([paused, selection, visible]) => 
   scene?.pause(paused || selection !== null || !visible)
   if (paused || !visible) stopCamera()
 })
-onMounted(() => {
-  scene = createMemoryTree(stage.value, markers)
+onMounted(async () => {
   document.addEventListener('visibilitychange', stopWhenHidden)
   visibility = new IntersectionObserver(([entry]) => (inView.value = entry.isIntersecting))
   visibility.observe(stage.value)
+  try {
+    // Keep the town interactive while the 3D renderer downloads.
+    const { createMemoryTree } = await import('./memoryTreeScene.js')
+    if (!stage.value) return
+    scene = createMemoryTree(stage.value, markers)
+    scene.pause(props.paused || !inView.value)
+    ready.value = true
+  } catch {
+    error.value = '圣诞树加载失败，请刷新重试。'
+  }
 })
 onBeforeUnmount(() => {
   document.removeEventListener('visibilitychange', stopWhenHidden)
@@ -263,7 +272,7 @@ onBeforeUnmount(() => {
       role="group"
       aria-label="拖动或按左右键旋转圣诞树，双指或滚轮缩放，点击彩球查看祝福"
       tabindex="0"
-      :inert="selected !== null"
+      :inert="!ready || selected !== null"
       @pointerdown="pointerDown"
       @pointermove="pointerMove"
       @pointerup="pointerEnd"
@@ -326,13 +335,14 @@ onBeforeUnmount(() => {
     <div class="tree-tools" :inert="selected !== null">
       <p role="status">
         <template v-if="error">{{ error }}</template>
+        <template v-else-if="!ready">正在点亮圣诞树…</template>
         <template v-else-if="camera === 'loading'">正在加载手势识别，画面只在本地处理…</template>
         <template v-else-if="camera === 'on'"
           >本地识别中 · 张手散开 · 握拳聚拢 · 捏合抽取照片或祝福</template
         >
         <template v-else>拖动旋转 · 双指或滚轮缩放 · 点彩球拆祝福</template>
       </p>
-      <div>
+      <div :inert="!ready">
         <button type="button" @click="scatter()">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m10 4 2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM19 2v6m-3-3h6M19 16v5m-2.5-2.5h5" />

@@ -9,7 +9,11 @@ import ShapeBlock from './ShapeBlock.vue'
 import Valley from './Valley.vue'
 import { fitBlock, nextBridge, shapes } from './puzzle'
 
-const clips = import.meta.glob('./voice/*.mp3', { eager: true, query: '?inline', import: 'default' })
+// Only the first bridge needs its shape sounds before the first tap.
+const clips = {
+  ...import.meta.glob('./voice/{circle,triangle,square}.mp3', { eager: true, query: '?inline', import: 'default' }),
+  ...import.meta.glob(['./voice/*.mp3', '!./voice/{circle,triangle,square}.mp3'], { eager: true, query: '?url', import: 'default' }),
+}
 const { muted, toggle, play } = useSound('train', clips)
 const puzzle = ref(nextBridge())
 const flying = ref([])

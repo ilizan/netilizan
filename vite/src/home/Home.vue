@@ -1,5 +1,6 @@
 <script setup>
-import { ref } from 'vue'
+import { onUnmounted, ref, shallowRef } from 'vue'
+import { loadRouteLocation, onBeforeRouteLeave, useRouter } from 'vue-router'
 import FullscreenButton from '../FullscreenButton.vue'
 import NightSky from './NightSky.vue'
 import Icon from '../Icon.vue'
@@ -8,26 +9,66 @@ import lotus from '../pond/art/lotus.webp'
 import tree from '../shengdan/art/tree.webp'
 import butterfly from '../garden/art/butterfly.svg'
 import engine from '../train/art/train.svg'
+import valley from '../shengdan/art/valley.webp'
+import glade from '../garden/art/glade.webp'
 
 const destinations = [
-  { name: 'shengdan', title: '圣诞奇遇记', icon: tree },
+  { name: 'shengdan', title: '圣诞奇遇记', icon: tree, background: valley },
   { name: 'cake', title: '小兔蛋糕屋', icon: cake },
   { name: 'pond', title: '月光荷塘', icon: lotus },
-  { name: 'garden', title: '彩蝶花园', icon: butterfly },
+  { name: 'garden', title: '彩蝶花园', icon: butterfly, background: glade },
   { name: 'train', title: '拼拼小火车', icon: engine },
 ]
 
 const paused = ref(matchMedia('(prefers-reduced-motion: reduce)').matches)
+const opening = shallowRef(null)
+const failed = ref('')
+const router = useRouter()
+const preparing = new Map()
+
+// Start on press, but only navigate on click. A cancelled touch stays on the home page.
+function prepare(event, name) {
+  if (event.button !== 0 || !event.isPrimary || preparing.has(name)) return
+  const request = loadRouteLocation(router.resolve({ name }))
+    .catch(() => {}) // Normal navigation handles any import failure.
+    .finally(() => preparing.delete(name))
+  preparing.set(name, request)
+}
+
+// Show feedback before Vue Router waits for the destination's script and styles.
+onBeforeRouteLeave(async to => {
+  failed.value = ''
+  opening.value = destinations.find(page => page.name === to.name)
+  if (opening.value?.background) {
+    const image = new Image()
+    image.fetchPriority = 'low'
+    image.src = opening.value.background
+  }
+  await preparing.get(to.name)
+})
+
+onUnmounted(router.onError((error, to) => {
+  if (!opening.value || opening.value.name !== to.name) return
+  failed.value = opening.value.title
+  opening.value = null
+}))
+
+function reload() {
+  location.reload()
+}
 </script>
 
 <template>
   <main>
-    <NightSky :paused />
+    <NightSky :paused="paused || !!opening" />
     <section>
       <img src="./moon.webp" alt="" class="moon" />
       <h1>ilizan</h1>
       <nav>
-        <RouterLink v-for="page in destinations" :key="page.name" :class="page.name" :to="{ name: page.name }">
+        <RouterLink v-for="page in destinations" :key="page.name" :class="[page.name, { opening: opening === page }]"
+          :to="{ name: page.name }" :aria-busy="opening === page"
+          @pointerdown="prepare($event, page.name)"
+          @click.capture="opening === page && $event.preventDefault()">
           <img :src="page.icon" width="36" height="36" alt="" />
           {{ page.title }}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -36,6 +77,10 @@ const paused = ref(matchMedia('(prefers-reduced-motion: reduce)').matches)
           </svg>
         </RouterLink>
       </nav>
+      <div class="status" role="status" aria-atomic="true">
+        <span v-if="opening" class="loading">正在打开{{ opening.title }}…</span>
+        <span v-else-if="failed">{{ failed }}打开失败，<button type="button" @click="reload">刷新重试</button></span>
+      </div>
     </section>
     <aside>
       <button type="button" :title="paused ? '播放星空动画' : '暂停星空动画'" @click="paused = !paused">
@@ -81,6 +126,7 @@ nav {
   gap: 14px;
 }
 nav a {
+  -webkit-tap-highlight-color: transparent;
   width: clamp(205px, 29vw, 228px);
   min-height: 60px;
   font-size: clamp(16px, 2.3vw, 18px);
@@ -106,6 +152,27 @@ nav img { width:42px; height:42px; object-fit:contain; }
 .train { color:#ffefe1; border-color:#ffaf79d1; }
 .train svg { color:#ffbc85; }
 nav a:hover { background: #0b203dd9; }
+nav a.opening {
+  cursor: progress;
+  background: #142f53;
+  box-shadow: 0 0 18px #ffdf9938, inset 0 0 12px #fff1c524;
+}
+.status { margin-top: 14px; font-size: 15px; color: #fff6de; text-shadow: 0 1px 5px #071934; }
+.status span {
+  display: inline-flex; align-items: center;
+  border-radius: 24px; padding: 6px 14px;
+  background: #09162bcc;
+}
+.status button { color: #ffdf99; padding: 6px 0; text-decoration: underline; }
+.loading::before {
+  content: ''; width: 14px; height: 14px; margin-right: 10px;
+  border: 2px solid #ffdf9944; border-top-color: #ffdf99; border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+  .loading::before { animation: none; }
+}
 @media (max-width: 680px) {
   nav { width:min(95%,500px); gap:12px 8px; }
   nav a { width:min(45vw,202px); gap:7px; padding:5px 6px; min-height:54px; font-size:clamp(14px,3.9vw,17px); letter-spacing:.03em; }
@@ -124,7 +191,7 @@ nav a:hover { background: #0b203dd9; }
   nav a:hover img { transform: rotate(-9deg) scale(1.14); }
 }
 aside { position: absolute; right: max(2vw, env(safe-area-inset-right)); bottom: max(2vh, env(safe-area-inset-bottom)); color: #e6eeffcc; }
-button { width: 44px; height: 44px; }
+aside button { width: 44px; height: 44px; }
 button:hover { color: white; }
 @media (max-aspect-ratio: 6/5) {
   main { background-size: 150% 100%; }
