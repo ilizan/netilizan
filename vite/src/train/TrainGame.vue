@@ -8,7 +8,8 @@ import ShapeBlock from './ShapeBlock.vue'
 import Valley from './Valley.vue'
 import { fitBlock, nextBridge, shapes } from './puzzle'
 
-const { muted, toggle, play } = useSound('train')
+const clips = import.meta.glob('./voice/*.mp3', { eager: true, query: '?inline', import: 'default' })
+const { muted, toggle, play } = useSound('train', clips)
 const puzzle = ref(nextBridge())
 const flying = ref([])
 const whistle = ref(0)

@@ -1,11 +1,7 @@
 import { ref, onBeforeUnmount } from 'vue'
 import { createMusic } from './music'
 
-const clips = import.meta.glob(['../garden/voice/*.mp3', '../train/voice/*.mp3'], {
-  eager: true, query: '?url', import: 'default',
-})
-
-export function useSound(game) {
+export function useSound(game, clips) {
   const music = createMusic(game)
   const muted = ref(false)
   let started = false
@@ -15,7 +11,7 @@ export function useSound(game) {
     started = true
     music.start()
     if (effect) music.effect(effect, index)
-    if (speech) music.speak(clips['../' + game + '/voice/' + speech + '.mp3'])
+    if (speech) music.speak(clips['./voice/' + speech + '.mp3'])
   }
 
   function toggle(hint) {

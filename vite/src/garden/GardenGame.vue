@@ -8,7 +8,8 @@ import Butterfly from './Butterfly.vue'
 import DewDrop from './DewDrop.vue'
 import { labels, paints, mix } from './colors'
 
-const { muted, toggle, play } = useSound('garden')
+const clips = import.meta.glob('./voice/*.mp3', { eager: true, query: '?inline', import: 'default' })
+const { muted, toggle, play } = useSound('garden', clips)
 const colors = Object.keys(labels)
 const phase = ref('first')
 const left = ref('pearl')
