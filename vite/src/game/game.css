@@ -22,7 +22,8 @@
 .bakery img, .bakery svg { pointer-events: none; -webkit-user-drag:none; }
 .game-header {
   display: flex; justify-content: space-between; align-items: flex-start;
-  position: absolute; inset: max(2.5%, env(safe-area-inset-top)) 2.6% auto;
+  position: absolute; top: max(2.5%, env(safe-area-inset-top));
+  inset-inline: max(2.6%, env(safe-area-inset-left)) max(2.6%, env(safe-area-inset-right));
 }
 .game-header h1 {
   position:absolute; width: min(35vw, 52dvh); top: -.8dvh;
@@ -241,6 +242,13 @@
   .bakery .tabs button { font-size:clamp(13px,3.2dvh,18px); height:10dvh; }
   .bakery .tabs button[aria-pressed=true] { height:11dvh; }
   .bakery .back-step, .bakery .finish { width:max(42px,.8 * var(--size)); }
+}
+@media (max-aspect-ratio: 4/5), (max-width: 540px) {
+  .game-header h1 {
+    position: relative; left: auto; transform: none;
+    min-width: 0; margin-inline: 8px;
+  }
+  .game-header > a, .game-tools { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bakery :deep(*) { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition:none !important; }

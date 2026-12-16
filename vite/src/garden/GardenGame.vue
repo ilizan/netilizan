@@ -3,6 +3,7 @@ import { onBeforeUnmount, ref, computed } from 'vue'
 import confetti from 'canvas-confetti'
 import { useSound } from '../play/useSound'
 import Icon from '../game/GameIcon.vue'
+import FullscreenButton from '../FullscreenButton.vue'
 import WingLibrary from './WingLibrary.vue'
 import Butterfly from './Butterfly.vue'
 import DewDrop from './DewDrop.vue'
@@ -171,9 +172,12 @@ onBeforeUnmount(() => {
     <header>
       <RouterLink class="control" to="/" aria-label="返回首页"><Icon name="home"/></RouterLink>
       <h1>彩蝶花园</h1>
-      <button class="control" :aria-label="muted ? '开启声音' : '关闭声音'" @click="toggle(hint)">
-        <Icon :name="muted ? 'muted' : 'sound'"/>
-      </button>
+      <div class="game-tools">
+        <FullscreenButton class="control" />
+        <button class="control" :aria-label="muted ? '开启声音' : '关闭声音'" @click="toggle(hint)">
+          <Icon :name="muted ? 'muted' : 'sound'"/>
+        </button>
+      </div>
     </header>
     <div class="collection" role="status" :aria-label="`已放飞 ${flock.length} 只蝴蝶，共 6 只`">
       <span v-for="n in 6" :key="n" :class="flock[n-1]">

@@ -43,8 +43,10 @@ h1 {
 .constellation .singing img { animation: sing .7s ease-out; }
 @keyframes sing { 28% { transform:translateY(-34%) scale(1.5); filter:drop-shadow(0 0 10px #ffea87); } }
 @keyframes shine { 0% { transform:scale(.4); } 48% { transform:scale(1.5) rotate(20deg); } }
-.round {
+.home, .game-tools {
   position: absolute; z-index: 1; top: max(3.8dvh, env(safe-area-inset-top));
+}
+.round {
   display:grid; place-items:center; width:clamp(46px,6.5dvh,70px); aspect-ratio:1;
   padding:0; border-radius:50%;
   touch-action:manipulation; pointer-events:auto;
@@ -54,7 +56,7 @@ h1 {
   transition: transform .24s, box-shadow .24s;
 }
 .home { left: max(3.2vw,env(safe-area-inset-left)); }
-.sound { right: max(3.2vw,env(safe-area-inset-right)); }
+.game-tools { right: max(3.2vw,env(safe-area-inset-right)); }
 svg { display:block; width:50%; stroke:currentColor; fill:none; stroke-width:2.1; stroke-linejoin:round; stroke-linecap:round; }
 footer { bottom: max(4dvh,env(safe-area-inset-bottom)); gap:1.8dvh; }
 .hint {
@@ -97,6 +99,9 @@ canvas:focus-visible { outline-offset:-4px; }
   .constellation { font-size:4.6dvh; }
   footer { gap: 1.1dvh; }
   .hint { font-size:15px; padding:.2em; }
+}
+@media (max-width:540px) {
+  .constellation::before, .constellation::after { display:none; }
 }
 @media (prefers-reduced-motion:reduce) {
   .round { transition:none; }

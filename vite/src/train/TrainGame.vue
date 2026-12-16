@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, ref } from 'vue'
 import confetti from 'canvas-confetti'
 import { useSound } from '../play/useSound'
 import Icon from '../game/GameIcon.vue'
+import FullscreenButton from '../FullscreenButton.vue'
 import Engine from './Engine.vue'
 import ShapeBlock from './ShapeBlock.vue'
 import Valley from './Valley.vue'
@@ -134,9 +135,12 @@ onBeforeUnmount(() => {
     <header>
       <RouterLink to="/" aria-label="返回首页"><Icon name="home"/></RouterLink>
       <h1><img src="./art/title.svg" alt="拼拼小火车" /></h1>
-      <button :aria-label="muted ? '开启声音' : '关闭声音'" @click="toggle(prompt)">
-        <Icon :name="muted ? 'muted' : 'sound'"/>
-      </button>
+      <div class="game-tools">
+        <FullscreenButton />
+        <button :aria-label="muted ? '开启声音' : '关闭声音'" @click="toggle(prompt)">
+          <Icon :name="muted ? 'muted' : 'sound'"/>
+        </button>
+      </div>
     </header>
     <button class="hint" aria-label="听提示" :disabled="muted" @click="play('tap', prompt)">
       <Icon :name="muted ? 'muted' : 'sound'"/><span aria-live="polite">{{ hints[prompt] }}</span>
@@ -182,7 +186,8 @@ onBeforeUnmount(() => {
 .railway :deep(button), a { padding:0; touch-action:manipulation; }
 .railway :deep(:focus-visible) { outline:4px solid white; outline-offset:4px; }
 header {
-  position:absolute; top:max(2.8%,env(safe-area-inset-top)); left:2.5%; right:2.5%;
+  position:absolute; top:max(2.8%,env(safe-area-inset-top));
+  inset-inline:max(2.5%,env(safe-area-inset-left)) max(2.5%,env(safe-area-inset-right));
   display:flex; justify-content:space-between; align-items:flex-start;
 }
 header h1 {
@@ -307,6 +312,10 @@ canvas { pointer-events:none; position:absolute; inset:0; width:100%; height:100
 }
 @media (max-height: 525px) and (orientation:landscape) {
   .railway .hint { padding:.19em .68em; font-size:max(12px,3.15dvh); }
+}
+@media (max-aspect-ratio: 4/5), (max-width: 540px) {
+  header h1 { position:relative; left:auto; transform:none; min-width:0; margin-inline:8px; }
+  header a, .game-tools { flex:none; }
 }
 @media (prefers-reduced-motion:reduce) {
   .railway :deep(*) { animation:none !important; transition:none !important; }

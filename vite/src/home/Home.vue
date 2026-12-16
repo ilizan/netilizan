@@ -1,5 +1,6 @@
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
+import { ref } from 'vue'
+import FullscreenButton from '../FullscreenButton.vue'
 import NightSky from './NightSky.vue'
 import Icon from '../Icon.vue'
 import cake from '../game/art/cake-icon.svg'
@@ -17,17 +18,6 @@ const destinations = [
 ]
 
 const paused = ref(matchMedia('(prefers-reduced-motion: reduce)').matches)
-const fullscreen = ref(Boolean(document.fullscreenElement))
-const canExpand = document.fullscreenEnabled
-
-function syncScreen() { fullscreen.value = Boolean(document.fullscreenElement) }
-async function toggleScreen() {
-  if (fullscreen.value) await document.exitFullscreen()
-  else await document.documentElement.requestFullscreen()
-}
-
-onMounted(() => document.addEventListener('fullscreenchange', syncScreen))
-onUnmounted(() => document.removeEventListener('fullscreenchange', syncScreen))
 </script>
 
 <template>
@@ -51,9 +41,7 @@ onUnmounted(() => document.removeEventListener('fullscreenchange', syncScreen))
       <button type="button" :title="paused ? '播放星空动画' : '暂停星空动画'" @click="paused = !paused">
         <Icon :name="paused ? 'play' : 'pause'" />
       </button>
-      <button v-if="canExpand" type="button" :title="fullscreen ? '退出全屏' : '全屏'" @click="toggleScreen">
-        <Icon :name="fullscreen ? 'shrink' : 'expand'" />
-      </button>
+      <FullscreenButton />
     </aside>
   </main>
 </template>
@@ -135,7 +123,7 @@ nav a:hover { background: #0b203dd9; }
   nav img { transition: transform .25s; }
   nav a:hover img { transform: rotate(-9deg) scale(1.14); }
 }
-aside { position: absolute; right: 2vw; bottom: 2vh; color: #e6eeffcc; }
+aside { position: absolute; right: max(2vw, env(safe-area-inset-right)); bottom: max(2vh, env(safe-area-inset-bottom)); color: #e6eeffcc; }
 button { width: 44px; height: 44px; }
 button:hover { color: white; }
 @media (max-aspect-ratio: 6/5) {

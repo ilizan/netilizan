@@ -1,6 +1,7 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { createPond } from './pond'
+import FullscreenButton from '../FullscreenButton.vue'
 import { createPondSound } from './sound'
 import star from './art/star.svg'
 import flower from './art/lotus.webp'
@@ -131,13 +132,16 @@ onBeforeUnmount(() => {
         <path d="M3 15 15 4q1-1 2 0l12 11M6 13v13q0 2 2 2h5v-8a3 3 0 0 1 6 0v8h5q2 0 2-2V13"/>
       </svg>
     </RouterLink>
-    <button class="round sound" :aria-label="muted ? '开启声音' : '关闭声音'" @click="toggleSound">
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M4 11h5l8-7v24l-8-7H4Z"/>
-        <path v-if="muted" d="m22 12 7 8m-7 0 7-8"/>
-        <path v-else d="M22 10a9 9 0 0 1 0 12M26 6a15 15 0 0 1 0 20"/>
-      </svg>
-    </button>
+    <div class="game-tools">
+      <FullscreenButton class="round" />
+      <button class="round" :aria-label="muted ? '开启声音' : '关闭声音'" @click="toggleSound">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M4 11h5l8-7v24l-8-7H4Z"/>
+          <path v-if="muted" d="m22 12 7 8m-7 0 7-8"/>
+          <path v-else d="M22 10a9 9 0 0 1 0 12M26 6a15 15 0 0 1 0 20"/>
+        </svg>
+      </button>
+    </div>
     <footer>
       <button class="hint" aria-label="听玩法提示" :disabled="muted" @click="listen">
         <svg v-if="!muted" viewBox="0 0 32 32" aria-hidden="true">

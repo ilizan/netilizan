@@ -5,6 +5,7 @@ import { useAudio } from './useAudio'
 import { categories, labels, emptyCake, addIngredient } from './recipe'
 import IngredientArt from './IngredientArt.vue'
 import GameIcon from './GameIcon.vue'
+import FullscreenButton from '../FullscreenButton.vue'
 import Kitchen from './Kitchen.vue'
 import Bunny from './Bunny.vue'
 import Piece from './Piece.vue'
@@ -216,9 +217,12 @@ onBeforeUnmount(() => {
     <header class="game-header">
       <RouterLink class="small-control" to="/" aria-label="返回首页"><GameIcon name="home"/></RouterLink>
       <h1><img src="./art/logo.svg" alt="小兔蛋糕屋" /></h1>
-      <button class="small-control" :aria-label="muted ? '开启声音' : '关闭声音'" @click="toggle(hint)">
-        <GameIcon :name="muted ? 'muted' : 'sound'" />
-      </button>
+      <div class="game-tools">
+        <FullscreenButton class="small-control" />
+        <button class="small-control" :aria-label="muted ? '开启声音' : '关闭声音'" @click="toggle(hint)">
+          <GameIcon :name="muted ? 'muted' : 'sound'" />
+        </button>
+      </div>
     </header>
     <button class="hint" :aria-label="(muted ? '提示，' : '听提示，') + messages[hint]" @click="muted ? react('waving') : play('tab', hint)">
       <GameIcon :name="muted ? 'muted' : 'sound'" />

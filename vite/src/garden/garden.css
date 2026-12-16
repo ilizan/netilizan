@@ -11,7 +11,11 @@
 }
 button, a { padding:0; touch-action:manipulation; }
 button:focus-visible,a:focus-visible { outline:4px solid #833b95; outline-offset:3px; }
-header { position:absolute; inset: max(3dvh,env(safe-area-inset-top)) 3vw auto; display:flex; justify-content:space-between; z-index:3; }
+header {
+  position:absolute; top:max(3dvh,env(safe-area-inset-top));
+  inset-inline:max(3vw,env(safe-area-inset-left)) max(3vw,env(safe-area-inset-right));
+  display:flex; align-items:flex-start; justify-content:space-between; z-index:3;
+}
 h1 {
   position:absolute; left:50%; transform:translateX(-50%); top:-.08em;
   font:400 clamp(33px, 7 * var(--u), 82px)/1.08 'STXingkai','华文行楷','STKaiti',KaiTi,serif;

@@ -10,6 +10,7 @@ import {
   watch,
 } from 'vue'
 import confetti from 'canvas-confetti'
+import FullscreenButton from '../FullscreenButton.vue'
 import { createWinterSnow } from './winterSnow'
 import { createMusicBox, makeWindowSong, windowScore } from './musicBox'
 import { createWindowLights } from './windowLights'
@@ -82,7 +83,6 @@ const weather = ref(reduced.value ? 0 : 1)
 const lights = ref(true)
 const decorations = ref(true)
 const music = ref(false)
-const fullscreen = ref(!!document.fullscreenElement)
 const activeIndex = ref(-1)
 const current = computed(() => stages[activeIndex.value])
 const previousStop = computed(() => stages[activeIndex.value - 1])
@@ -347,18 +347,6 @@ function toggleSoundOnTabChange() {
   if (document.hidden) musicBox?.pause()
   else playBackground()
 }
-async function toggleFullscreen() {
-  try {
-    if (document.fullscreenElement) await document.exitFullscreen()
-    else await document.documentElement.requestFullscreen()
-  } catch {
-    notify('当前浏览器无法进入全屏。')
-  }
-}
-function syncFullscreen() {
-  fullscreen.value = !!document.fullscreenElement
-}
-const canExpand = document.fullscreenEnabled
 watch([weather, exploring], playback)
 onMounted(() => {
   try {
@@ -372,7 +360,6 @@ onMounted(() => {
   windowLights = createWindowLights(lightsCanvas.value, (colour) => treeView?.pulse(colour))
   glitter = confetti.create(fxCanvas.value, { resize: true, disableForReducedMotion: true })
   preference.addEventListener('change', adjustMotion)
-  document.addEventListener('fullscreenchange', syncFullscreen)
   document.addEventListener('visibilitychange', toggleSoundOnTabChange)
 })
 onBeforeUnmount(() => {
@@ -385,13 +372,15 @@ onBeforeUnmount(() => {
   clearInterval(stormTimer)
   clearTimeout(toastTimer)
   preference.removeEventListener('change', adjustMotion)
-  document.removeEventListener('fullscreenchange', syncFullscreen)
   document.removeEventListener('visibilitychange', toggleSoundOnTabChange)
 })
 </script>
 
 <template>
   <main class="christmas-page">
+    <Teleport to="head">
+      <meta name="theme-color" content="#081633" />
+    </Teleport>
     <article
       ref="page"
       class="adventure"
@@ -517,16 +506,10 @@ onBeforeUnmount(() => {
               <WinterIcon :name="music ? 'music' : 'mute'" />
               {{ music ? '音乐开' : '音乐关' }}
             </button>
-            <button
-              v-if="canExpand"
-              type="button"
-              class="tool"
-              :aria-label="fullscreen ? '退出全屏' : '进入全屏'"
-              @click="toggleFullscreen"
-            >
+            <FullscreenButton v-slot="{ fullscreen }" class="tool" @error="notify">
               <WinterIcon :name="fullscreen ? 'shrink' : 'expand'" />
               {{ fullscreen ? '退出' : '全屏' }}
-            </button>
+            </FullscreenButton>
           </div>
         </aside>
 
@@ -632,10 +615,23 @@ onBeforeUnmount(() => {
 </template>
 
 <style>
+/* Keep the document canvas dark outside the scrollable scene on tablets. */
+html:has(.christmas-page),
+body:has(.christmas-page) {
+  height: 100%;
+  background: #081633;
+  color-scheme: dark;
+  overscroll-behavior: none;
+}
+html:has(.christmas-page)::backdrop {
+  background: #081633;
+}
 /* The original demo relied on a global reset. Keep it local to the village. */
 :where(.christmas-page) {
-  height: 100dvh;
+  position: fixed;
+  inset: 0;
   overflow-y: auto;
+  overscroll-behavior: none;
   background: #081633;
   line-height: 1.5;
 }

@@ -11,10 +11,11 @@
 .adventure {
   --edge: clamp(16px, 3.6vw, 72px);
   --top: clamp(20px, 3.6vh, 48px);
+  --bottom: clamp(20px, 3.4vh, 52px);
   --champagne: #ffdf99;
   --ivory: #fff9e9;
   --dock-width: clamp(212px, 16.7vw, 264px);
-  --dock-right: max(2vw, (100vw - 1850px) / 2);
+  --dock-right: max(2vw, (100vw - 1850px) / 2, env(safe-area-inset-right));
   --dock-gap: clamp(20px, 2vw, 38px);
   position: relative;
   isolation: isolate;
@@ -22,8 +23,9 @@
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  padding: var(--top) calc(var(--dock-right) + var(--dock-width) + var(--dock-gap))
-    clamp(20px, 3.4vh, 52px) var(--edge);
+  padding-block: max(var(--top), env(safe-area-inset-top)) max(var(--bottom), env(safe-area-inset-bottom));
+  padding-left: max(var(--edge), env(safe-area-inset-left));
+  padding-right: calc(var(--dock-right) + var(--dock-width) + var(--dock-gap));
   font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
   color: var(--ivory);
   background: #0b173a url('./art/valley.webp') center / 100% 100% no-repeat;
@@ -777,7 +779,7 @@ footer svg {
 }
 @media (max-width: 1250px) {
   .adventure {
-    padding-left: 2.4vw;
+    padding-left: max(2.4vw, env(safe-area-inset-left));
   }
   .topbar {
     padding-left: calc(56px + 1.2vw);
@@ -828,7 +830,7 @@ footer svg {
 @media (960px <= width <= 1210px) and (height <= 790px) {
   .adventure {
     --top: 18px;
-    padding-bottom: 14px;
+    --bottom: 14px;
   }
   .scenes {
     grid-auto-rows: clamp(410px, 57vh, 448px);
@@ -836,7 +838,7 @@ footer svg {
 }
 @media (max-width: 959px) {
   .adventure {
-    padding-inline: var(--edge);
+    padding-inline: max(var(--edge), env(safe-area-inset-left)) max(var(--edge), env(safe-area-inset-right));
   }
   .topbar {
     padding-left: 56px;
@@ -922,8 +924,8 @@ footer svg {
 }
 @media (max-width: 760px) {
   .adventure {
-    padding-inline: 0;
-    padding-bottom: max(24px, env(safe-area-inset-bottom));
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    --bottom: 24px;
     background-size: auto 100%;
     background-position: 39% center;
   }
