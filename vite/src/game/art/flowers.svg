@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 330">
+<defs>
+  <linearGradient id="pot"><stop stop-color="#6dc2bc"/><stop offset=".35" stop-color="#b9ede1"/><stop offset="1" stop-color="#58b1af"/></linearGradient>
+  <g id="leaf" stroke-linejoin="round">
+    <path d="M0 0Q-66-13-66-66Q-2-67 0 0Z" fill="#76c271" stroke="#4a9a5d" stroke-width="4"/>
+    <path d="M0 0L-49-48" stroke="#b4e56d" stroke-width="4"/>
+  </g>
+  <g id="flower" stroke-width="3" stroke-linejoin="round">
+    <path d="M-16-22C-25-60 23-59 16-22C44-51 68-7 30-3C66 4 45 42 17 19C27 55-20 62-15 22C-44 50-65 7-28 1C-64-7-44-47-16-22Z" fill="currentColor" stroke="#e19e69"/>
+    <circle r="17" fill="#ffca37" stroke="#eca035"/><circle cx="-6" cy="-6" r="5" fill="#ffef86"/>
+  </g>
+</defs>
+<g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M134 210Q105 147 131 45M117 217Q165 149 194 114M121 215L57 103" stroke="#5d9c56" stroke-width="8" fill="none"/>
+  <use href="#leaf" transform="translate(120 137) rotate(17)"/><use href="#leaf" transform="translate(118 119) scale(-1 1)"/>
+  <use href="#leaf" transform="translate(130 201) scale(-1 1) rotate(-29)"/>
+  <use href="#leaf" transform="translate(117 197) rotate(-21)"/>
+  <use href="#flower" color="#fff9e1" transform="translate(130 55) rotate(17) scale(1.05)"/>
+  <use href="#flower" color="#ffadc3" transform="translate(52 110) rotate(-15)"/>
+  <use href="#flower" color="#fffdf3" transform="translate(194 119) rotate(8) scale(.88)"/>
+  <g stroke="#548f8a" stroke-width="5">
+    <path d="M167 215C257 181 247 304 171 291" fill="none" stroke-width="24"/>
+    <path d="M167 215C257 181 247 304 171 291" fill="none" stroke="#8addc5" stroke-width="14"/>
+    <path d="M68 184Q91 200 178 186Q174 213 189 244Q204 290 173 309Q118 335 65 309Q26 291 50 233Z" fill="url(#pot)"/>
+    <path d="M54 181Q100 190 180 178L181 201Q119 216 58 202L30 180Z" fill="#c1eddd"/>
+  </g>
+  <path d="M114 292C34 246 113 211 114 251C134 216 185 254 114 292Z" fill="#fff1cd"/>
+  <path d="M79 223Q63 244 65 260" stroke="#eaffdf" stroke-width="10" fill="none"/>
+</g>
+</svg>

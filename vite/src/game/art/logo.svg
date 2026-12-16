@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 141" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="rose" x2=".1" y2="1"><stop stop-color="#ff87a8"/><stop offset="1" stop-color="#f44f78"/></linearGradient>
+  <linearGradient id="toast" x2=".1" y2="1"><stop stop-color="#ffbd3f"/><stop offset="1" stop-color="#f68235"/></linearGradient>
+  <path id="small" d="M44 8V72Q45 87 26 79M15 36Q11 53 5 60M71 35Q77 44 83 58"/>
+  <path id="bun" d="M28 7L8 27M27 12H61L46 29M15 31H74V52H15ZM43 30Q48 69 7 82M49 55V71Q49 80 59 80H73Q83 80 82 70M64 60L68 64"/>
+  <path id="cake" d="M10 8H80L73 19M43 13V36M21 24Q41 39 80 36M24 22Q15 36 6 39M15 51H72V65H15ZM44 42V78M9 83L72 79M69 73L81 85"/>
+  <path id="rice" d="M16 9V82M4 17L6 24M30 15L28 22M4 35H29M16 37L3 61M17 42L28 54M44 9L49 16M73 8L68 16M38 24H80M60 25V56M41 41H77M36 58H83M39 73L35 81M53 73V81M67 73L68 81M80 72L84 80"/>
+  <path id="shop" d="M4 77Q14 59 13 9H77V24H16M26 37H79M46 38L31 54L72 51M66 42L79 54M52 55V80M29 67H74M20 82H83"/>
+  <g id="word">
+    <use href="#small" transform="translate(43 37) rotate(-10 44 44)"/>
+    <use href="#bun" transform="translate(140 23) rotate(-5 44 44)"/>
+    <use href="#cake" transform="translate(241 18) rotate(1 44 44)"/>
+    <use href="#rice" transform="translate(338 22) rotate(5 44 44)"/>
+    <use href="#shop" transform="translate(441 35) rotate(9 44 44)"/>
+  </g>
+</defs>
+<use href="#word" stroke="#a45437" stroke-width="31" transform="translate(0 5)"/>
+<use href="#word" stroke="#ffe8b7" stroke-width="30" transform="translate(0 2)"/>
+<use href="#word" stroke="#fffdf1" stroke-width="28"/>
+<use href="#word" stroke="#d04d44" stroke-width="16" transform="translate(0 2)"/>
+<g stroke-width="14.5" stroke="url(#rose)">
+  <use href="#small" transform="translate(43 37) rotate(-10 44 44)"/>
+  <use href="#bun" transform="translate(140 23) rotate(-5 44 44)"/>
+  <use href="#cake" stroke="url(#toast)" transform="translate(241 18) rotate(1 44 44)"/>
+  <use href="#rice" stroke-width="12" stroke="url(#toast)" transform="translate(338 22) rotate(5 44 44)"/>
+  <use href="#shop" stroke-width="13" transform="translate(441 35) rotate(9 44 44)"/>
+</g>
+<path d="M31 42L34 55L46 60L34 64L31 77L27 64L13 60L27 55Z M537 92L541 104L553 109L541 113L537 125L533 113L522 109L533 104Z" fill="#ffd634" stroke="#fffef2" stroke-width="5"/>
+<path d="M528 48C490 24 524 3 528 21C544 4 562 36 528 48Z" fill="#ff7790" stroke="#fffbe3" stroke-width="5"/>
+</svg>

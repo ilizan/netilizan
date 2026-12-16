@@ -1,0 +1,128 @@
+.garden {
+  --u: min(1.38vw, 1dvh);
+  --drop: clamp(66px, 13.6 * var(--u), 150px);
+  --wing: min(89vw, 66dvh);
+  --green: #115747;
+  position:relative; isolation:isolate; height:100dvh; overflow:hidden;
+  background:#b4e9c7 url('./art/glade.webp') center center / 100% 100% no-repeat;
+  color:var(--green); user-select:none; -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent; font-weight:700;
+  font-family:'STKaiti',KaiTi,'Microsoft Yahei',system-ui,sans-serif;
+}
+button, a { padding:0; touch-action:manipulation; }
+button:focus-visible,a:focus-visible { outline:4px solid #833b95; outline-offset:3px; }
+header { position:absolute; inset: max(3dvh,env(safe-area-inset-top)) 3vw auto; display:flex; justify-content:space-between; z-index:3; }
+h1 {
+  position:absolute; left:50%; transform:translateX(-50%); top:-.08em;
+  font:400 clamp(33px, 7 * var(--u), 82px)/1.08 'STXingkai','华文行楷','STKaiti',KaiTi,serif;
+  margin:0; letter-spacing:.11em; padding-left:.11em; white-space:nowrap;
+  color:#145545; text-shadow:0 2px #fcffe9,0 0 18px #ffffd2;
+}
+.control,.tip,.go {
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(#fffef6,#fff1c8); border:2px solid #fffdeb;
+  box-shadow:0 3px #e2ab61,0 6px 12px #243c2340,inset 0 -3px 4px #e3bb793b;
+  border-radius:99px;
+}
+.control { width:clamp(48px,7.6 * var(--u),78px); aspect-ratio:1; }
+.control svg { width:58%; }
+.control:active,.go:active,.tip:active { transform:scale(.95); }
+.collection { position:absolute; top:11.75%; display:flex; gap:1.25em; font-size:var(--u); left:50%; transform:translateX(-50%); }
+.collection span { color:#45736135; width:clamp(21px,3.7 * var(--u),43px); }
+.collection svg { display:block; width:100%; fill:currentColor; stroke:#2457479a; stroke-width:1.65; }
+.collection .red { color:#ff4b6f; }
+.collection .blue { color:#1693ed; }
+.collection .yellow { color:#f9cd18; }
+.collection .green { color:#51c932; }
+.collection .orange { color:#ff891c; }
+.collection .purple { color:#b057dc; }
+.hero {
+  position:absolute; width:var(--wing); top:42%; left:50%;
+  transform:translate(-50%,-50%); touch-action:none;
+  animation:emerge .9s ease-out both;
+}
+.hero :deep(.butterfly) {
+  filter:drop-shadow(0 12px 12px #35232e40) drop-shadow(0 0 10px #ffffd8a8);
+  animation:float 4s infinite ease-in-out;
+}
+[data-phase=fly] .hero :deep(.wing) { animation-duration:1.15s; }
+.flight {
+  --distance: min(35vw,57dvh);
+  --offset: calc(4dvh + 20dvh * var(--row));
+  position:absolute; width:calc(var(--wing) * .235);
+  top:calc(42% + var(--offset)); left:calc(50% + var(--distance) * var(--side));
+  transition:left .58s ease-out, top .55s ease-out;
+  animation:depart 1.55s cubic-bezier(.2,.4,.26,1) both;
+  pointer-events:none;
+}
+.flight button {
+  pointer-events:auto; width:100%; display:block;
+  filter:drop-shadow(0 9px 8px #073e3170);
+  animation:glide 5s ease-in-out infinite alternate;
+  animation-delay:calc(-1.3s * var(--i));
+}
+.flight :deep(.wing) { animation-duration:.75s; animation-delay:calc(-.13s * var(--i)); }
+footer {
+  position:absolute; pointer-events:none; inset:auto 0 max(3.8dvh,env(safe-area-inset-bottom)); display:grid;
+  justify-items:center; gap:1.85dvh; z-index:2;
+}
+.tip {
+  padding:.4em 1em; gap:.38em; pointer-events:auto;
+  font-size:clamp(16px,2.55 * var(--u),31px);
+  line-height:1.27; white-space:nowrap;
+}
+.tip svg { width:1.18em; color:#19836d; }
+.tip:disabled { cursor:default; }
+.palette {
+  display:flex; align-items:center; justify-content:space-evenly; width:min(91vw,calc(4.65 * var(--drop)));
+  height:calc(1.28 * var(--drop)); border-radius:999px;
+  border:3px solid #fff8d4; box-shadow:inset 0 0 0 3px #edd48c, inset 0 -6px #f0ca89, 0 6px #bd854b, 0 10px 14px #22573663;
+  background:linear-gradient(#fffbdfed,#fffef1 43%,#f9e4b8); pointer-events:auto;
+}
+.dew { width:var(--drop); touch-action:none; position:relative; }
+.dew svg { transition: transform .19s; }
+.dew.moving { z-index:5; }
+.dew:active svg { transform:scale(1.1); }
+.go {
+  gap:.45em; color:white; font-size:clamp(23px, 3.6 * var(--u),42px);
+  background:linear-gradient(#4ac9a0,#058566);
+  padding:.5em 1.35em; box-shadow:0 4px #08604b; text-shadow:0 2px #00583f;
+}
+.go svg { width:1.23em; }
+canvas,.fairy-dust { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+canvas { z-index:6; }
+.fairy-dust i { position:absolute; width:1.8vmin; aspect-ratio:1; background:#fffdeb; clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); animation:glint 3.4s ease infinite; }
+.rainbow {
+  position:absolute; inset:0; touch-action:none; cursor:pointer;
+  background:radial-gradient(ellipse 52% 61% at center 85%,transparent 67%,#ad6afa 68%,#699cff 72%,#55d8ba 76%,#ffe961 81%,#ff9c4d 86%,#ff7498 90%,transparent 92%);
+  mask-image: linear-gradient(black 51%,transparent 80%); animation:rise 1s ease-out both;
+}
+@keyframes emerge { from { transform:translate(-50%,-50%) scale(.12); opacity:0; } }
+@keyframes float { 50% { transform:translateY(-1.1dvh) rotate(2deg); } }
+@keyframes glint { 0%,100% { transform:scale(.2); opacity:.1; } 50% { transform:scale(1.15); opacity:1; } }
+@keyframes depart {
+  from { transform:translate(calc(-50% - var(--distance) * var(--side)),calc(-50% - var(--offset))) scale(4.25); }
+  to { transform:translate(-50%,-50%) rotate(calc(18deg * var(--side))); }
+}
+@keyframes glide { to { transform:translate(calc(-20% * var(--side)),-22%) rotate(-17deg); } }
+@keyframes rise { from { opacity:0; transform:translateY(9%); } }
+@media (max-aspect-ratio: 1/1) {
+  .garden { background-size:auto 100%; }
+}
+@media (max-aspect-ratio: 7/10) {
+  .garden { --wing:86vw; --drop:20vw; }
+  .collection { top:13%; }
+  .hero { top:43%; }
+  .tip { font-size:4.1vw; }
+  footer { bottom:max(6%,env(safe-area-inset-bottom)); }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .garden { --drop:13dvh; }
+  h1 { font-size:7dvh; }
+  .collection span { width:4.5dvh; }
+  .tip { font-size:3.7dvh; padding:.24em .82em; }
+  .go { font-size:5.1dvh; }
+}
+@media (prefers-reduced-motion:reduce) {
+  * { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition:none !important; }
+}

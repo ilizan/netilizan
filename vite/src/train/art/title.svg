@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 132" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <path id="pin" d="M6 24H31M19 3V76Q19 85 7 82M5 58L32 45M45 5L51 16M80 4L73 16M39 26H87M37 53H89M52 29Q54 72 39 82M75 29V82"/>
+    <path id="xiao" d="M46 3V74Q46 85 29 80M17 33Q13 52 5 60M74 32Q82 49 89 57"/>
+    <path id="huo" d="M46 2Q50 66 5 82M46 36Q54 66 87 81M10 22L18 42M81 17L69 36"/>
+    <path id="che" d="M7 17H87M40 3L17 46H83M52 33V83M5 64H89"/>
+    <g id="word">
+      <use href="#pin" transform="translate(26 22) rotate(-7 45 40)"/>
+      <use href="#pin" transform="translate(135 19) rotate(4 45 40)"/>
+      <use href="#xiao" transform="translate(238 23) rotate(-4 45 40)"/>
+      <use href="#huo" transform="translate(341 19) rotate(4 45 40)"/>
+      <use href="#che" transform="translate(451 20) rotate(6 45 40)"/>
+    </g>
+  </defs>
+  <use href="#word" stroke="#b67036" stroke-width="43" y="6"/>
+  <use href="#word" stroke="#8a4926" stroke-width="40" y="3"/>
+  <use href="#word" stroke="#fffdf2" stroke-width="35"/>
+  <use href="#word" stroke="#bb591d" stroke-width="17" y="3"/>
+  <g stroke-width="16">
+    <use href="#pin" stroke="#ff5b41" transform="translate(26 22) rotate(-7 45 40)"/>
+    <use href="#pin" stroke="#ffad15" transform="translate(135 19) rotate(4 45 40)"/>
+    <use href="#xiao" stroke="#13bcc4" transform="translate(238 23) rotate(-4 45 40)"/>
+    <use href="#huo" stroke="#ff5540" transform="translate(341 19) rotate(4 45 40)"/>
+    <use href="#che" stroke="#64bc42" transform="translate(451 20) rotate(6 45 40)"/>
+  </g>
+</svg>

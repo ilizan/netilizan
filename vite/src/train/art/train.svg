@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 454 304" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="red" x2=".08" y2="1">
+      <stop stop-color="#ffad77"/><stop offset=".24" stop-color="#ff5941"/><stop offset=".75" stop-color="#e93834"/><stop offset="1" stop-color="#b72828"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fffcb9"/><stop offset=".28" stop-color="#ffdf5a"/><stop offset=".76" stop-color="#ffbf2e"/><stop offset="1" stop-color="#e8801d"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#87fff5"/><stop offset=".22" stop-color="#31d6d5"/><stop offset=".59" stop-color="#109daf"/><stop offset="1" stop-color="#09607e"/>
+    </linearGradient>
+    <linearGradient id="iron" x2=".8" y2="1">
+      <stop stop-color="#5581a4"/><stop offset=".6" stop-color="#2d4961"/><stop offset="1" stop-color="#192d4b"/>
+    </linearGradient>
+    <radialGradient id="fur" cx=".41" cy=".2" r=".8">
+      <stop stop-color="#ffdc94"/><stop offset=".52" stop-color="#e69e56"/><stop offset="1" stop-color="#bb632a"/>
+    </radialGradient>
+    <g id="wheel" stroke-width="5">
+      <circle r="51" fill="url(#iron)" stroke="#243750"/>
+      <circle r="42" fill="url(#red)" stroke="#ffbe5e"/>
+      <circle r="33" fill="#c92d2a" stroke="#9c352a" stroke-width="3"/>
+      <circle r="16" fill="url(#gold)" stroke="#f38a28"/>
+      <circle r="8" fill="url(#iron)" stroke="#fff3b5" stroke-width="3"/>
+    </g>
+    <g id="ear" stroke="#884329" stroke-width="4">
+      <circle r="19" fill="url(#fur)"/><circle r="11" fill="#ed9368" stroke-width="2"/>
+    </g>
+    <g id="eye" fill="#48261c">
+      <ellipse rx="5" ry="6.5"/><circle cx="1.5" cy="-2" r="2" fill="white"/>
+    </g>
+    <g id="bolt"><circle r="5.4" cy="2" fill="#913e26"/><circle r="5" fill="url(#gold)"/></g>
+  </defs>
+  <!-- Timber chassis and cowcatcher -->
+  <path d="M320 207H412L445 271Q447 281 436 281H305Z" fill="url(#red)" stroke="#963530" stroke-width="6"/>
+  <path d="M386 235L403 267M404 233L422 267M368 235L382 267" stroke="#ffd77d" stroke-width="8"/>
+  <rect x="6" y="210" width="395" height="34" rx="8" fill="url(#iron)" stroke="#283853" stroke-width="5"/>
+  <path d="M21 217H390" stroke="#8f9cbe" stroke-width="5"/>
+  <!-- Cab and window -->
+  <path d="M40 41H187V209H40Z" fill="url(#red)" stroke="#9f3927" stroke-width="6"/>
+  <rect x="53" y="56" width="122" height="101" rx="15" fill="#644036" stroke="#ffdd6d" stroke-width="8"/>
+  <path d="M63 138V79Q63 68 75 68H165V144Z" fill="#58403c"/>
+  <path d="M27 42Q33 12 61 10H173Q197 10 206 42Z" fill="url(#blue)" stroke="#166173" stroke-width="6"/>
+  <path d="M54 22Q67 16 97 18" stroke="white" opacity=".8" stroke-width="6"/>
+  <rect x="16" y="33" width="198" height="21" rx="9" fill="url(#red)" stroke="#97352a" stroke-width="5"/>
+  <!-- Engineer bear -->
+  <g>
+    <path d="M85 156Q80 115 122 119Q163 117 162 159Z" fill="#248bc6"/>
+    <use href="#ear" x="86" y="81"/><use href="#ear" x="155" y="79"/>
+    <path d="M72 111C71 84 89 69 120 70Q166 68 168 108C169 132 151 144 122 144C89 144 72 132 72 111Z" fill="url(#fur)" stroke="#7f452e" stroke-width="4"/>
+    <use href="#eye" x="108" y="106"/><use href="#eye" x="147" y="105"/>
+    <ellipse cx="128" cy="121" rx="20" ry="15" fill="#fff1c2"/>
+    <ellipse cx="127" cy="116" rx="7.4" ry="5" fill="#572a20"/>
+    <path d="M127 119V124Q134 130 138 122M127 124Q122 131 118 123" fill="none" stroke="#653121" stroke-width="2.8"/>
+    <ellipse cx="92" cy="117" rx="7" ry="5" fill="#fb856b"/>
+    <ellipse cx="158" cy="116" rx="6" ry="4.5" fill="#fb856b"/>
+    <path d="M84 75C69 52 141 46 149 65L148 77Q125 82 89 83Z" fill="url(#blue)" stroke="#264767" stroke-width="4"/>
+    <path d="M87 80Q114 68 160 71C174 78 132 87 91 85Z" fill="url(#iron)" stroke="#1c3755" stroke-width="3"/>
+    <circle cx="123" cy="65" r="7" fill="url(#gold)" stroke="#9a5625" stroke-width="2"/>
+    <ellipse cx="86" cy="154" rx="16" ry="14" fill="url(#fur)" stroke="#8e442b" stroke-width="4"/>
+    <ellipse cx="149" cy="154" rx="16" ry="14" fill="url(#fur)" stroke="#8e442b" stroke-width="4"/>
+  </g>
+  <!-- Whistle and stack -->
+  <path d="M211 134V92Q211 69 233 69Q255 69 255 92V134Z" stroke="#985527" stroke-width="5" fill="url(#gold)"/>
+  <rect x="205" y="95" width="56" height="12" rx="5" stroke="#a44c26" stroke-width="3" fill="url(#red)"/>
+  <path d="M312 136L297 57H363L349 136Z" fill="url(#red)" stroke="#98342a" stroke-width="6"/>
+  <path d="M313 76L317 102" stroke="#ff995e" stroke-width="7"/>
+  <rect x="283" y="39" width="95" height="29" rx="11" fill="url(#iron)" stroke="#273651" stroke-width="5"/>
+  <rect x="281" y="40" width="99" height="15" rx="7" fill="url(#gold)" stroke="#a05328" stroke-width="4"/>
+  <rect x="291" y="106" width="78" height="25" rx="9" fill="url(#gold)" stroke="#a6622e" stroke-width="5"/>
+  <!-- Cylindrical boiler -->
+  <rect x="175" y="121" width="211" height="93" rx="19" fill="url(#blue)" stroke="#185a70" stroke-width="6"/>
+  <path d="M195 140H356" stroke="#a7ffef" stroke-width="8"/>
+  <path d="M188 190H359" stroke="#186986" stroke-width="5"/>
+  <path d="M185 122Q167 166 185 209H204Q186 169 204 122ZM287 122Q270 161 287 209H304Q287 165 304 122Z" fill="url(#gold)" stroke="#a65a24" stroke-width="3.5"/>
+  <ellipse cx="367" cy="167" rx="35" ry="48" fill="url(#iron)" stroke="#193b57" stroke-width="6"/>
+  <ellipse cx="373" cy="166" rx="27" ry="42" fill="url(#blue)" stroke="#ffdf73" stroke-width="6"/>
+  <circle cx="392" cy="145" r="24" fill="url(#red)" stroke="#9d3026" stroke-width="5"/>
+  <circle cx="399" cy="144" r="18" fill="url(#gold)" stroke="#c46c25" stroke-width="3"/>
+  <circle cx="402" cy="143" r="12" fill="#fff5ba"/>
+  <circle cx="405" cy="137" r="6" fill="white"/>
+  <rect x="23" y="200" width="407" height="24" rx="9" fill="url(#red)" stroke="#9d342b" stroke-width="6"/>
+  <path d="M38 207H410" stroke="#ffa15e" stroke-width="4"/>
+  <use href="#bolt" x="46" y="212"/><use href="#bolt" x="193" y="212"/><use href="#bolt" x="306" y="212"/><use href="#bolt" x="410" y="212"/>
+  <path d="M126 166L132 178L146 180L136 190L138 202L126 196L114 202L116 190L107 180L120 178Z" fill="url(#gold)" stroke="#9d3f20" stroke-width="3"/>
+  <use href="#wheel" transform="translate(109 248) scale(1.02)"/>
+  <use href="#wheel" transform="translate(243 251) scale(.96)"/>
+  <use href="#wheel" transform="translate(348 260) scale(.78)"/>
+</svg>

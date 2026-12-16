@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330">
+<defs>
+  <linearGradient id="glass"><stop stop-color="#ffebda"/><stop offset=".58" stop-color="#fff9e9"/><stop offset="1" stop-color="#ffc7a7"/></linearGradient>
+  <g id="jar" stroke="#cf8867" stroke-width="4">
+    <rect x="5" y="25" width="96" height="111" rx="20" fill="url(#glass)"/>
+    <rect x="13" y="54" width="79" height="73" rx="13" fill="currentColor" stroke="none" opacity=".66"/>
+    <rect x="2" y="12" width="103" height="27" rx="11" fill="currentColor"/>
+    <path d="M17 20h35M19 55v17M19 84v2" stroke="white" stroke-width="8" stroke-linecap="round" opacity=".81"/>
+    <rect x="30" y="66" width="51" height="42" rx="12" fill="#fffce9" stroke="#edb688" stroke-width="3"/>
+    <path d="M55 99C22 79 53 66 55 81C61 66 85 78 55 99Z" fill="#ff8994" stroke="none"/>
+  </g>
+</defs>
+<g stroke="#bc7555" stroke-width="5" stroke-linejoin="round">
+  <path d="M55 161v113l99-99M393 165v119l-97-111" fill="#f1a774"/>
+  <rect x="-12" y="137" width="470" height="39" rx="12" fill="#eda06c"/>
+  <rect x="-12" y="131" width="476" height="24" rx="11" fill="#ffcf8d"/>
+</g>
+<use href="#jar" color="#ff9591" transform="translate(6 21) scale(.8)"/>
+<use href="#jar" color="#8bdacf" transform="translate(102 -3)"/>
+<use href="#jar" color="#ffc16f" transform="translate(211 17) scale(.85)"/>
+<g stroke-linejoin="round" stroke-width="4" transform="translate(321 45)">
+  <path d="M21 37Q-18 60 19 87Q73 101 96 79Q126 42 83 33Z" fill="#fff9dd" stroke="#ec9e72"/>
+  <path d="M9 49Q53 69 105 47L93 28 16 27Z" stroke="#e38f85" fill="#ffa5ac"/>
+  <path d="M54 29Q14 2 0 0Q6 25 54 35M55 30Q45 3 68-22Q83 1 55 30M60 30Q92-10 116 1Q105 32 60 30Z" stroke="#74aa59" fill="#a8d875"/>
+</g>
+</svg>

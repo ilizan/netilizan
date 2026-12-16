@@ -16,6 +16,30 @@ const router = createRouter({
   routes: [
     { path: '/', name: 'home', component: () => import('./home/Home.vue') },
     {
+      path: '/garden',
+      name: 'garden',
+      component: () => import('./garden/GardenGame.vue'),
+      meta: { title: '彩蝶花园 · ilizan' },
+    },
+    {
+      path: '/train',
+      name: 'train',
+      component: () => import('./train/TrainGame.vue'),
+      meta: { title: '拼拼小火车 · ilizan' },
+    },
+    {
+      path: '/pond',
+      name: 'pond',
+      component: () => import('./pond/MoonPond.vue'),
+      meta: { title: '月光荷塘 · ilizan' },
+    },
+    {
+      path: '/cake',
+      name: 'cake',
+      component: () => import('./game/CakeGame.vue'),
+      meta: { title: '小兔蛋糕屋 · ilizan' },
+    },
+    {
       path: '/shengdan',
       name: 'shengdan',
       component: () => import('./shengdan/ChristmasAdventure.vue'),
