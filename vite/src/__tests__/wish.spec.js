@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createApp, nextTick } from 'vue'
 import WishGame from '../wish/WishGame.vue'
-import { photoColour, postcard } from '../wish/painting'
+import { photoColour, postcard, saveCard } from '../wish/painting'
 
 const scene = vi.hoisted(() => ({
   clear: vi.fn(), launch: vi.fn((_, explode) => explode?.()), render: vi.fn(), destroy: vi.fn(),
@@ -17,6 +17,7 @@ vi.mock('../wish/painting', async importOriginal => ({
   readPhoto: async () => document.createElement('canvas'),
   postcard: vi.fn(),
   portrait: vi.fn(),
+  saveCard: vi.fn(),
 }))
 
 let app, host, frame
@@ -68,6 +69,41 @@ it('取色只考虑可见的鲜艳色，灰色照片沿用原烟花颜色', () =
   expect(photoColour({}, 4)).toBe(1)
   pixels[11] = 0
   expect(photoColour({}, 4)).toBe(4)
+})
+
+async function openCard() {
+  for (let i=0; i<5; i++) await tap('.sky')
+  await tick(2100)
+  for (let i=0; i<3; i++) await tap('.wish-button')
+  await tap('.skip')
+  expect(find('.card')).toBeTruthy()
+}
+
+it.each(['.card', '.sky', '.actions'])('点击贺卡或空白处 %s 后回到画烟花界面，不误点亮星星', async selector => {
+  await openCard()
+  await tap(selector)
+  expect(find('.card')).toBeNull()
+  expect(find('main').dataset.phase).toBe('draw')
+  expect(find('.stars button:enabled')).toBeNull()
+  await tap('.sky')
+  expect(host.querySelectorAll('.stars button:enabled')).toHaveLength(1)
+})
+
+it('在贺卡上打开设置、保存、重看都不会误触再玩', async () => {
+  await openCard()
+  const card = find('.card')
+  const dialog = find('dialog')
+  dialog.showModal = vi.fn()
+  dialog.close = () => dialog.dispatchEvent(new Event('close'))
+  await tap('.album span')
+  await tap('dialog input[type=text]')
+  await tap('dialog')
+  expect(find('.card')).toBe(card)
+  await tap('.save')
+  expect(saveCard).toHaveBeenCalledWith(card)
+  expect(find('.card')).toBe(card)
+  await tap('.actions button:first-child')
+  expect(find('main').dataset.phase).toBe('show')
 })
 
 it('五幅画、照片和祝福一起进入演出和贺卡，重放不增加星星，重玩保留设置', async () => {

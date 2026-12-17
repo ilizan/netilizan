@@ -258,6 +258,11 @@ function restart() {
   say('start')
 }
 
+function dismissCard(event) {
+  if (phase.value !== 'card' || previewing.value || editing.value) return
+  if (!event.target.closest('button, a, dialog')) restart()
+}
+
 function concert() {
   const elapsed = time - born
   if (elapsed >= showLength) return finish()
@@ -353,7 +358,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <main class="wishes" :data-phase="phase" :class="{ previewing }" data-clarity-mask="true">
+  <main class="wishes" :data-phase="phase" :class="{ previewing }" data-clarity-mask="true" @click="dismissCard">
     <img ref="background" src="./art/kingdom.svg" class="kingdom" alt="" @load="paintCard"/>
     <canvas ref="canvas" class="sky" aria-label="在夜空画线，松手放烟花。也可以直接点一下。" role="button"
       :tabindex="phase==='draw' ? 0 : -1"

@@ -78,6 +78,7 @@ footer .custom { padding:.46em .95em .46em .69em; }
 .helper b { font-weight:800; }
 [data-phase=wish] .helper { margin:0; }
 [data-phase=wish] .sky, [data-phase=card] .sky { cursor:default; }
+[data-phase=card]:not(.previewing) .sky, .card { cursor:pointer; }
 .skip { min-height:44px; border-radius:3em; }
 footer .skip { padding:.5em 1em; }
 .skip svg { width:1.5em; }
@@ -108,7 +109,7 @@ footer .skip { padding:.5em 1em; }
 .memory svg { width:23%; position:absolute; bottom:0; right:0; stroke:#fff9c6; color:#ffbd44; }
 .card {
   position:absolute; left:50%; top:47.5%; transform:translate(-50%,-50%);
-  width:min(88vw,78dvh); border-radius:2dvh;
+  width:min(88vw,78dvh); border-radius:2dvh; touch-action:manipulation;
   box-shadow:0 0 0 .32dvh #ffefbc,0 0 6dvh #eaad5975,0 0 0 180vmax #08082554;
   animation:awaken .65s cubic-bezier(.2,1.3,.5,1) both;
 }
