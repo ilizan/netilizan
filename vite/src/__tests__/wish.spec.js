@@ -1,0 +1,114 @@
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { createApp, nextTick } from 'vue'
+import WishGame from '../wish/WishGame.vue'
+import { photoColour, postcard } from '../wish/painting'
+
+const scene = vi.hoisted(() => ({
+  clear: vi.fn(), launch: vi.fn((_, explode) => explode?.()), render: vi.fn(), destroy: vi.fn(),
+}))
+vi.mock('../wish/sky', () => ({ createSky: () => scene }))
+vi.mock('../wish/sound', () => ({
+  createWishSound: () => ({
+    start: vi.fn(), effect: vi.fn(), level: () => 0, destroy: vi.fn(), pause: vi.fn(),
+  }),
+}))
+vi.mock('../wish/painting', async importOriginal => ({
+  ...await importOriginal(),
+  readPhoto: async () => document.createElement('canvas'),
+  postcard: vi.fn(),
+  portrait: vi.fn(),
+}))
+
+let app, host, frame
+const find = selector => host.querySelector(selector)
+async function tap(selector) {
+  find(selector).click()
+  await nextTick()
+}
+async function tick(ms) {
+  for (let t = 0; t < ms; t += 100) {
+    vi.advanceTimersByTime(100)
+    frame(performance.now())
+    await nextTick()
+  }
+}
+
+beforeEach(() => {
+  vi.useFakeTimers()
+  vi.spyOn(document, 'hidden', 'get').mockReturnValue(false)
+  vi.stubGlobal('matchMedia', () => ({ matches: false }))
+  vi.stubGlobal('Audio', class {
+    pause() {}
+    async play() {}
+    removeAttribute() {}
+  })
+  vi.stubGlobal('requestAnimationFrame', cb => { frame = cb; return 1 })
+  vi.stubGlobal('cancelAnimationFrame', () => { frame = null })
+  host = document.createElement('div')
+  app = createApp(WishGame)
+  app.component('RouterLink', { template: '<a><slot/></a>' })
+  app.mount(host)
+  Object.defineProperties(find('.sky'), { clientWidth: { value: 1024 }, clientHeight: { value: 768 } })
+})
+
+afterEach(() => {
+  app.unmount()
+  expect(frame).toBeNull()
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+  vi.clearAllMocks()
+})
+
+it('取色只考虑可见的鲜艳色，灰色照片沿用原烟花颜色', () => {
+  const pixels = new Uint8ClampedArray([126,126,126,255, 255,0,0,0, 0,80,240,255])
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+    drawImage() {}, getImageData: () => ({ data:pixels }),
+  })
+  expect(photoColour({}, 4)).toBe(1)
+  pixels[11] = 0
+  expect(photoColour({}, 4)).toBe(4)
+})
+
+it('五幅画、照片和祝福一起进入演出和贺卡，重放不增加星星，重玩保留设置', async () => {
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+    drawImage() {}, getImageData: () => ({ data:[] }),
+  })
+  const dialog = find('dialog')
+  dialog.showModal = vi.fn()
+  dialog.close = () => dialog.dispatchEvent(new Event('close'))
+  await tap('.album')
+  expect(frame).toBeNull()
+  const picker = find('input[type=file]')
+  Object.defineProperty(picker,'files',{ value: [new File([], 'test.jpg')] })
+  picker.dispatchEvent(new Event('change'))
+  const name = find('input[type=text]')
+  name.value = '星星'
+  name.dispatchEvent(new Event('input'))
+  await vi.advanceTimersByTimeAsync(1)
+  expect(find('.ok').disabled).toBe(false)
+  await tap('.ok')
+  expect(frame).toBeTypeOf('function')
+  for (let i=0; i<5; i++) {
+    find('.sky').dispatchEvent(new KeyboardEvent('keydown',{ key:'Enter' }))
+    await nextTick()
+    if (i === 0) await tap('.stars button')
+    expect(host.querySelectorAll('.stars button:enabled')).toHaveLength(i+1)
+    expect(find('.memory')).toBeTruthy()
+  }
+  await tick(2100)
+  expect(find('.memory')).toBeNull()
+  for (let i=0; i<3; i++) await tap('.wish-button')
+  expect(find('main').dataset.phase).toBe('show')
+  await tick(13300)
+  expect(find('main').dataset.phase).toBe('card')
+  expect(postcard).toHaveBeenCalled()
+  const [, , drawings, photos, greeting] = postcard.mock.lastCall
+  expect(drawings).toHaveLength(5)
+  expect(photos).toHaveLength(1)
+  expect(greeting).toBe('星星，生日快乐！')
+  await tap('.actions button:last-child')
+  expect(find('main').dataset.phase).toBe('draw')
+  expect(find('.stars button:enabled')).toBeNull()
+  expect(find('.album small').textContent).toBe('1')
+})

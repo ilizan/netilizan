@@ -17,6 +17,12 @@ const router = createRouter({
   routes: [
     { path: '/', name: 'home', component: Home },
     {
+      path: '/wish',
+      name: 'wish',
+      component: () => import('./wish/WishGame.vue'),
+      meta: { title: '星愿烟花秀 · ilizan' },
+    },
+    {
       path: '/garden',
       name: 'garden',
       component: () => import('./garden/GardenGame.vue'),

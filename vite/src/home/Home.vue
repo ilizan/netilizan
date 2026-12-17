@@ -5,6 +5,8 @@ import FullscreenButton from '../FullscreenButton.vue'
 import NightSky from './NightSky.vue'
 import Icon from '../Icon.vue'
 import cake from '../game/art/cake-icon.svg'
+import wish from '../wish/art/icon.svg'
+import kingdom from '../wish/art/kingdom.svg'
 import ice from '../treats/ice/icon.svg'
 import pizza from '../treats/pizza/icon.svg'
 import juice from '../treats/juice/icon.svg'
@@ -16,6 +18,7 @@ import valley from '../shengdan/art/valley.webp'
 import glade from '../garden/art/glade.webp'
 
 const destinations = [
+  { name: 'wish', title: '星愿烟花秀', icon: wish, background: kingdom },
   { name: 'cake', title: '小兔蛋糕屋', icon: cake },
   { name: 'ice', title: '企鹅冰淇淋', icon: ice },
   { name: 'pizza', title: '熊猫披萨店', icon: pizza },
@@ -106,7 +109,7 @@ main {
 }
 section {
   position: absolute;
-  top: 19%;
+  top: clamp(22px, 50svh - 242px, 19%);
   width: 100%;
   text-align: center;
 }
@@ -127,8 +130,8 @@ h1 {
 nav, nav a, aside, button { display: inline-flex; align-items: center; justify-content: center; }
 nav {
   display: inline-grid;
-  grid-template-columns: repeat(4, 1fr);
-  width: min(96%, 952px);
+  grid-template-columns: repeat(3, 1fr);
+  width: min(95%, 724px);
   margin-top: clamp(14px, 3.8svh, 42px);
   gap: 14px;
 }
@@ -150,6 +153,8 @@ nav a {
 nav svg { margin-left:auto; }
 nav img { width:42px; height:42px; object-fit:contain; }
 .shengdan svg { color: #ffdf99; }
+.wish { color: #ffefbc; border-color: #ffdc8cd6; background: linear-gradient(110deg,#342552c9,#162c50dc); }
+.wish svg { color: #ffdb89; }
 .cake { color: #fff1f4; border-color: #ffbdcaad; }
 .cake svg { color: #ffbdca; }
 .ice { color: #f0faff; border-color: #a9dcffbd; }
@@ -187,19 +192,20 @@ nav a.opening {
   .loading::before { animation: none; }
 }
 @media (max-width: 940px) {
-  nav { width:95%; gap:12px 8px; }
+  nav { gap:12px 8px; }
   nav a { gap:7px; padding:5px 6px; min-height:54px; font-size:clamp(14px,3.9vw,17px); letter-spacing:.03em; }
   nav img { width:clamp(32px,9.8vw,40px); height:auto; }
   nav svg { display:none; }
 }
-@media (max-width: 720px), (max-aspect-ratio: 4/5) {
-  section { top:clamp(15px, 50svh - 253px, 20%); }
+@media (max-width: 560px) {
+  section { top:clamp(12px, 50svh - 278px, 17%); }
   nav { grid-template-columns: repeat(2, 1fr); max-width:480px; }
+  nav a.wish { grid-column:1/-1; width: min(64vw,260px); justify-self:center; }
 }
 @media (max-height: 530px) {
   section { top: 4%; }
-  .moon { width: 12svh; }
-  h1 { font-size: 14svh; margin-top: 1svh; }
+  .moon { width: 10svh; }
+  h1 { font-size: 12svh; margin-top: 1svh; }
   nav { width: 95%; max-width:800px; gap:8px; }
   nav a { min-height:46px; font-size:14px; padding:4px; gap:6px; }
   nav img { width:31px; height:31px; }
@@ -207,10 +213,11 @@ nav a.opening {
   .status { margin-top:6px; }
 }
 @media (max-height: 530px) and (min-width: 536px) {
-  nav { grid-template-columns:repeat(4, 1fr); }
+  nav { grid-template-columns:repeat(3, 1fr); max-width:610px; }
+  nav a.wish { grid-column:auto; width:auto; justify-self:stretch; }
 }
 @media (max-width: 535px) and (max-height: 530px) {
-  main { min-height: 430px; }
+  main { min-height: 490px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   nav img { transition: transform .25s; }

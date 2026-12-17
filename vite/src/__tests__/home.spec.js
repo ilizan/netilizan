@@ -21,7 +21,7 @@ async function mountHome() {
     routes: [
       { path: '/', component: Home },
       { path: '/cake', name: 'cake', component: load },
-      ...['garden', 'pond', 'train', 'shengdan', 'ice', 'pizza', 'juice'].map(name => ({
+      ...['garden', 'pond', 'train', 'shengdan', 'ice', 'pizza', 'juice', 'wish'].map(name => ({
         path: '/' + name, name, component: { render: () => h('div', name) },
       })),
     ],
