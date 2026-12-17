@@ -49,7 +49,7 @@ h1 {
 .stars button:disabled svg { color:#2a3875; stroke:#abaff5; filter:none; }
 .stars button:enabled { pointer-events:auto; animation:awaken .64s cubic-bezier(.26,1.56,.64,1) both; }
 .greeting { display:block; color:#fff8c5; text-shadow:0 0 16px #ff997a; font-size:clamp(18px,min(5.95vw,3.7dvh),48px); margin-top:.7em; width:88vw; text-wrap:balance; }
-.previewing .card, .previewing .actions, .previewing .wish-button { visibility:hidden; }
+.previewing .card, .previewing .actions { visibility:hidden; }
 footer { bottom:var(--base); }
 .custom {
   min-height:8dvh; position:relative; font-size:clamp(15px,min(2vw,2.6dvh),28px);
@@ -63,42 +63,25 @@ footer .custom { padding:.46em .95em .46em .69em; }
   position:absolute; top:-.38em; right:-.3em; border:2px solid #fff9ba; border-radius:50%;
   min-width:1.56em; background:#d84e72; color:white; line-height:1.38;
 }
-.helper, .skip {
+.helper, .start-show, .skip {
   position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap;
   font-size:clamp(15px,min(2vw,2.6dvh),30px);
 }
 .helper { display:flex; align-items:center; margin-left:-1.6em; }
 .helper > svg { width:min(16vw,19dvh); margin:-7.2dvh -.12em -2dvh 0; }
-.helper span {
+.helper span, footer .start-show {
   display:flex; align-items:center; gap:.42em; padding:.64em 1.08em;
   background:linear-gradient(#fffde7,#ffdf9d); color:#63354a; border:2px solid #e88c57;
   border-radius:2em; box-shadow:0 .19em #99495c,inset 0 .17em #fffbd9,0 .35em .84em #0006;
 }
-.helper span svg { width:1.34em; color:#b35356; }
+.helper span svg, .start-show svg { width:1.34em; color:#b35356; }
 .helper b { font-weight:800; }
-[data-phase=wish] .helper { margin:0; }
-[data-phase=wish] .sky, [data-phase=card] .sky { cursor:default; }
+.start-show { min-height:44px; }
+[data-phase=card] .sky { cursor:default; }
 [data-phase=card]:not(.previewing) .sky, .card { cursor:pointer; }
 .skip { min-height:44px; border-radius:3em; }
 footer .skip { padding:.5em 1em; }
 .skip svg { width:1.5em; }
-.wish-button {
-  --size:min(45vw,36dvh);
-  position:absolute; width:var(--size); aspect-ratio:1; left:50%; top:42%; transform:translate(-50%,-50%);
-  touch-action:none!important; border-radius:50%;
-  background:radial-gradient(#ffb12c87,#ffe58f1f 68%,transparent 69%);
-  box-shadow:0 0 9dvh #ffb53a63;
-  animation:awaken .55s cubic-bezier(.17,1.4,.62,1);
-}
-.wish-button::before, .wish-button::after {
-  content:''; position:absolute; inset:0; border-radius:50%; pointer-events:none;
-}
-.wish-button::before {
-  background:conic-gradient(#ffed77 var(--fill),#fffbd556 var(--fill));
-  mask:radial-gradient(closest-side, transparent 94%,#000 95%);
-}
-.wish-button::after { border:2px solid #fff991; animation:echo 1.7s infinite; }
-.wish-button > svg { width:100%; }
 .memory {
   position:absolute; width:min(26vw,23dvh); aspect-ratio:1; transform:translate(-50%,-50%) rotate(6deg);
   border:clamp(3px,.52dvh,9px) solid #fff9cf;
@@ -127,8 +110,7 @@ footer .skip { padding:.5em 1em; }
   position:absolute; bottom:21%; left:50%; transform:translateX(-50%); max-width:96vw; width:max-content;
   padding:.65em 1.2em; border-radius:2em; background:#252548; color:white; font-size:16px;
 }
-.round:active,.custom:active,.actions button:active,.helper:active,.wish-button:active { scale:.95; }
-@keyframes echo { from { scale:1; opacity:.93; } to { scale:1.35; opacity:0; } }
+.round:active,.custom:active,.actions button:active,.helper:active,.start-show:active { scale:.95; }
 @keyframes awaken { from { scale:.38; opacity:0; } to { scale:1; opacity:1; } }
 @media (max-aspect-ratio: 1/1) {
   .wishes { --control:clamp(42px,7.6vw,66px); }
@@ -159,7 +141,6 @@ footer .skip { padding:.5em 1em; }
   .helper > svg { width:min(28vw,14dvh); margin:-6dvh 0 -.38em; z-index:1; }
   .helper span { white-space:pre-line; padding:.46em .82em; line-height:1.38; border-radius:1.45em; }
   .greeting { margin-left:8vw; }
-  .wish-button { --size:min(54vw,28dvh); }
   .memory { width:min(32vw,18dvh); }
   .actions { bottom:21dvh; gap:.4em; }
   .actions button { padding:.53em .76em; gap:.34em; }

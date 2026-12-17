@@ -72,16 +72,14 @@ defineProps({ motion: { type: String, default: '' } })
 
         <use href="#wish-cheek" x="96" y="240"/><use href="#wish-cheek" x="277" y="240"/>
         <g stroke="#57243b" stroke-width="10">
-          <path v-if="motion==='wish'" d="M103 202Q126 228 149 202M223 202Q246 228 269 202"/>
-          <path v-else-if="motion==='happy'" d="M103 209Q125 171 149 209M223 209Q246 171 269 209"/>
+          <path v-if="motion==='happy'" d="M103 209Q125 171 149 209M223 209Q246 171 269 209"/>
           <g v-else class="eyes">
             <use href="#wish-pupil" x="126" y="204"/>
             <path v-if="motion==='waving'" d="M224 210Q246 174 269 209"/>
             <use v-else href="#wish-pupil" x="246" y="204"/>
           </g>
         </g>
-        <path v-if="motion==='wish'" d="M165 238Q186 258 207 238" stroke="#86382e" stroke-width="7"/>
-        <g v-else class="mouth">
+        <g class="mouth">
           <path d="M161 233Q186 241 211 233C208 281 164 281 161 233Z" fill="#8d3040" stroke="#6c2a38" stroke-width="5"/>
           <path d="M170 256Q186 245 202 256Q187 276 170 256Z" fill="#ff8c92"/>
         </g>
@@ -132,9 +130,6 @@ defineProps({ motion: { type: String, default: '' } })
 [data-motion="happy"] .floating { animation: jump .56s ease-in-out 2; }
 [data-motion="happy"] .mouth { transform-origin: 47% 59%; transform: scale(1.2); }
 [data-motion="happy"] .wand { animation: cheer .4s ease-in-out 3; }
-[data-motion="wish"] .wave { transform: translate(96px, 38px) rotate(18deg); animation: none; }
-[data-motion="wish"] .wand { transform: translate(-91px, 27px) rotate(27deg); animation: none; }
-[data-motion="wish"] .floating { animation: breathe 2.4s ease-in-out infinite; }
 @keyframes float { 50% { transform: translateY(9px) rotate(3deg); } }
 @keyframes blink { 45%, 49%, 80%, 84% { transform: none; } 47%, 82% { transform: scaleY(.05); } }
 @keyframes hello { 8%, 21% { transform: rotate(30deg); } 15%, 28% { transform: none; } }
@@ -144,7 +139,6 @@ defineProps({ motion: { type: String, default: '' } })
 @keyframes glint { from { opacity: .48; } to { opacity: 1; } }
 @keyframes jump { 50% { transform: translateY(-7px) rotate(-5deg) scale(1.01); } }
 @keyframes cheer { 50% { transform: translateY(-15px) rotate(-9deg); } }
-@keyframes breathe { 50% { transform: translateY(6px) scale(.97); } }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; }
 }

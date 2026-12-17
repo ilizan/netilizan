@@ -23,7 +23,7 @@ const greeting = computed(() => (recipient.value.trim() ? recipient.value.trim()
 const message = computed(() => blessing.value.trim() || '愿你每天都闪闪发光！')
 const drawings = shallowRef([])
 const phase = ref('draw')
-const charge = ref(0)
+const nextIndex = computed(() => (drawings.value.at(-1)?.index ?? -1) + 1)
 const snapshot = shallowRef(null)
 const previewing = ref(false)
 const motion = ref('')
@@ -38,20 +38,14 @@ const hints = {
   start: '在夜空画一画，松手放烟花！',
   more: '再画一朵，点亮五颗星吧！',
   last: '只差一颗星啦！',
-  wish: '按住大星星，许个愿吧！',
-  birthday: '生日快乐！愿你的梦想都能实现！',
-  card: '你的星愿贺卡做好啦！',
 }
 const hint = computed(() => {
-  if (phase.value === 'show') return 'birthday'
-  if (phase.value !== 'draw') return phase.value
-  if (drawings.value.length === starsNeeded) return 'wish'
   if (drawings.value.length === starsNeeded-1) return 'last'
   return drawings.value.length ? 'more' : 'start'
 })
 
-let sky, frame, last, pointer, hold, toast
-let time = 0, born = 0, cue = 0, wishAt = 0, photoUntil = 0, reactionUntil = 0
+let sky, frame, last, pointer, toast
+let time = 0, born = 0, cue = 0, photoUntil = 0, reactionUntil = 0
 let stroke = [], started = false, lastNote = 0
 let wasHidden = false
 
@@ -96,7 +90,6 @@ function edit(tab) {
   activate()
   voice.pause()
   cancelStroke()
-  hold = null
   studio.value.open(tab)
 }
 
@@ -120,7 +113,8 @@ function photoFirework(index) {
   sound.effect('launch', index)
 }
 
-function light(d, index) {
+function light(d) {
+  const { index } = d
   sound.effect('launch', index)
   sky.launch(d, () => {
     sound.effect('burst', index)
@@ -132,16 +126,17 @@ function light(d, index) {
 }
 
 function collect(points) {
-  const count = drawings.value.length
-  if (phase.value !== 'draw' || count >= starsNeeded) return
-  const d = drawing(points, canvas.value.clientWidth, canvas.value.clientHeight, count)
+  if (phase.value !== 'draw') return
+  const index = nextIndex.value
+  const d = drawing(points, canvas.value.clientWidth, canvas.value.clientHeight, index)
+  d.index = index
   if (album.value.length) {
-    d.colour = photoColour(album.value[count % album.value.length], d.colour)
+    d.colour = photoColour(album.value[index % album.value.length], d.colour)
   }
-  drawings.value = [...drawings.value, d]
-  light(d, count)
-  if (count + 1 === starsNeeded) wishAt = time + 1.85
-  else if (count === 0 || count === starsNeeded-2) say(hint.value)
+  // Keep only the latest five for replay, the show and the postcard.
+  drawings.value = [...drawings.value, d].slice(-starsNeeded)
+  light(d)
+  if (index === 0 || index === starsNeeded-2) say(hint.value)
 }
 
 function point(event) {
@@ -158,12 +153,12 @@ function begin(event) {
     sound.effect('draw',cue)
     return
   }
-  if (phase.value !== 'draw' || drawings.value.length >= starsNeeded) return
+  if (phase.value !== 'draw') return
   pointer = event.pointerId
   event.currentTarget.setPointerCapture(pointer)
   stroke = [point(event)]
   lastNote = time
-  sound.effect('draw',drawings.value.length)
+  sound.effect('draw', nextIndex.value)
 }
 
 function move(event) {
@@ -195,35 +190,13 @@ function release(event) {
 function replay(index) {
   activate()
   const d = drawings.value[index]
-  if (d) light(d,index)
-}
-
-function startHold(event) {
-  if (!event.isPrimary || event.button !== 0 || hold != null) return
-  activate()
-  event.currentTarget.setPointerCapture(event.pointerId)
-  hold = event.pointerId
-  sound.effect('draw', 5)
-}
-
-function addCharge() {
-  if (phase.value !== 'wish') return
-  activate()
-  charge.value = Math.min(1,charge.value + .34)
-  sound.effect('draw', 5 + Math.round(3*charge.value))
-  if (charge.value >= 1) show()
-}
-
-function endHold(event) {
-  if (event.pointerId !== hold) return
-  hold = null
-  if (event.type === 'pointerup') addCharge()
+  if (d) light(d)
 }
 
 function show() {
   activate()
   voice.pause()
-  hold = null
+  cancelStroke()
   sky.clear()
   phase.value = 'show'
   previewing.value = false
@@ -253,7 +226,6 @@ function restart() {
   previewing.value = false
   drawings.value = []
   phase.value = 'draw'
-  wishAt = charge.value = 0
   snapshot.value = null
   react('waving')
   say('start')
@@ -276,7 +248,7 @@ function concert() {
   sound.effect('launch', i)
   sky.launch({ ...d, x:pos, y, radius:.19 }, () => {
     sound.effect('burst', i)
-    reveal(i, 1-pos, i === 4 ? .4 : .43)
+    reveal(d.index, 1-pos, i === 4 ? .4 : .43)
   })
   if (i === 4) {
     say('birthday')
@@ -302,17 +274,6 @@ function tick(now) {
     snapshot.value = null
     previewing.value = false
   }
-  if (wishAt && time >= wishAt) {
-    wishAt = 0
-    phase.value = 'wish'
-    previewing.value = false
-    snapshot.value = null
-    say('wish')
-  }
-  if (hold != null) {
-    charge.value = Math.min(1,charge.value + Math.min(delta,.12)/1.15)
-    if (charge.value >= 1) show()
-  }
   const playing = phase.value === 'show'
   if (playing) concert()
   const guide = !drawings.value.length && !stroke.length && !previewing.value
@@ -323,7 +284,6 @@ function playback() {
   cancelAnimationFrame(frame)
   if (document.hidden || wasHidden || editing.value) {
     cancelStroke()
-    hold = null
     if (!editing.value || wasHidden || document.hidden) {
       voice.pause()
       sound.pause()
@@ -382,18 +342,13 @@ onBeforeUnmount(() => {
       <h1><Marquee/></h1>
       <div v-if="phase==='draw'" class="stars" role="group" :aria-label="'已点亮 ' + drawings.length + ' 颗星'">
         <button v-for="i in starsNeeded" :key="i" :disabled="!drawings[i-1]" :aria-label="'重放第 '+i+' 朵烟花'"
-          :style="{ '--lit': colours[i-1][0] }" @click="replay(i-1)">
+          :style="{ '--lit': colours[drawings[i-1]?.colour ?? i-1][0] }" @click="replay(i-1)">
           <WishIcon name="star"/>
         </button>
       </div>
       <strong v-else-if="phase==='show'" class="greeting">{{ greeting }}</strong>
     </div>
 
-    <button v-if="phase==='wish'" class="wish-button" aria-label="按住大星星，或点三下许愿"
-      :style="{ '--fill': (charge * 360)+'deg' }" @pointerdown="startHold" @pointerup="endHold"
-      @pointercancel="endHold" @lostpointercapture="endHold" @click="!$event.detail && addCharge()">
-      <StarFriend motion="wish"/>
-    </button>
     <button v-if="snapshot && (previewing || phase==='draw' || phase==='show')" :key="snapshot.key" class="memory"
       :style="{ left: snapshot.x*100+'%', top: snapshot.y*100+'%' }"
       aria-label="点亮下一张照片" @click="photoFirework((snapshot.index+1)%album.length)">
@@ -414,8 +369,11 @@ onBeforeUnmount(() => {
         <WishIcon name="photos"/><span>照片祝福</span>
         <small v-if="album.length">{{ album.length }}</small>
       </button>
-      <button v-if="phase==='draw' || phase==='wish'" class="helper" :aria-label="'听提示，'+hints[hint]" @click="wave">
-        <StarFriend v-if="phase==='draw'" :motion/>
+      <button v-if="phase==='draw' && drawings.length===starsNeeded" class="start-show" aria-label="开始烟花秀" @click="show">
+        <WishIcon name="play"/>开始烟花秀
+      </button>
+      <button v-else-if="phase==='draw'" class="helper" :aria-label="'听提示，'+hints[hint]" @click="wave">
+        <StarFriend :motion/>
         <span><Icon :name="muted?'muted':'sound'"/><b aria-live="polite">{{ hints[hint].replace('，','，\n') }}</b></span>
       </button>
       <button v-else-if="phase==='show'" class="skip" @click="finish">看贺卡<WishIcon name="skip"/></button>
