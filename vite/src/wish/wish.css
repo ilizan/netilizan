@@ -143,6 +143,8 @@ footer .skip { padding:.5em 1em; }
   .card { top:45%; }
 }
 @media (max-aspect-ratio: 7/10), (max-width: 590px) and (orientation:portrait) {
+  header { align-items:flex-start; }
+  .wishes .game-nav { grid-auto-flow:row; grid-auto-rows:1fr; }
   .title { top:max(3.1dvh,env(safe-area-inset-top)); left:46%; }
   .wishes { --control:clamp(39px,10vw,56px); --base:max(3dvh,env(safe-area-inset-bottom)); }
   .stars { margin-top:.54em; gap:0; }

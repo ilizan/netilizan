@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import FullscreenButton from '../FullscreenButton.vue'
+import GameNavigation from '../GameNavigation.vue'
 import Icon from '../game/GameIcon.vue'
 import WishIcon from './WishIcon.vue'
 import Marquee from './Marquee.vue'
@@ -366,7 +367,9 @@ onBeforeUnmount(() => {
       @keydown.enter.prevent="activate();collect([])" @keydown.space.prevent="activate();collect([])"
       @click="!$event.detail && $event.pointerType == null && (activate(), collect([]))"></canvas>
     <header>
-      <RouterLink class="round" to="/" aria-label="返回首页"><WishIcon name="back"/></RouterLink>
+      <GameNavigation dark>
+        <RouterLink class="round" to="/" aria-label="返回首页"><WishIcon name="back"/></RouterLink>
+      </GameNavigation>
       <div class="game-tools">
         <FullscreenButton class="round" @error="report"/>
         <button class="round" :aria-label="muted?'开启声音':'关闭声音'" @click="setMute(!muted)">

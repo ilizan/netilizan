@@ -11,6 +11,7 @@ import {
 } from 'vue'
 import confetti from 'canvas-confetti'
 import FullscreenButton from '../FullscreenButton.vue'
+import GameNavigation from '../GameNavigation.vue'
 import { createWinterSnow } from './winterSnow'
 import { createMusicBox, makeWindowSong, windowScore } from './musicBox'
 import { createWindowLights } from './windowLights'
@@ -414,9 +415,11 @@ onBeforeUnmount(() => {
       </div>
       <div class="weather-edge"></div>
       <header class="topbar">
-        <RouterLink to="/" class="brand home-link" aria-label="返回首页" title="返回首页">
-          <WinterIcon name="prev" />
-        </RouterLink>
+        <GameNavigation dark>
+          <RouterLink to="/" class="brand home-link" aria-label="返回首页" title="返回首页">
+            <WinterIcon name="prev" />
+          </RouterLink>
+        </GameNavigation>
         <button type="button" class="brand" @click="visit()" title="滚动探索七幕雪夜故事">
           <WinterIcon name="play" />雪夜漫游
         </button>

@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti'
 import { useSound } from '../play/useSound'
 import Icon from '../game/GameIcon.vue'
 import FullscreenButton from '../FullscreenButton.vue'
+import GameNavigation from '../GameNavigation.vue'
 import Engine from './Engine.vue'
 import ShapeBlock from './ShapeBlock.vue'
 import Valley from './Valley.vue'
@@ -137,7 +138,9 @@ onBeforeUnmount(() => {
   <main class="railway" :data-round="puzzle.round" :data-journey="journey">
     <Valley @play="play"/>
     <header>
-      <RouterLink to="/" aria-label="返回首页"><Icon name="home"/></RouterLink>
+      <GameNavigation>
+        <RouterLink to="/" aria-label="返回首页"><Icon name="home"/></RouterLink>
+      </GameNavigation>
       <h1><img src="./art/title.svg" alt="拼拼小火车" /></h1>
       <div class="game-tools">
         <FullscreenButton />
@@ -319,7 +322,7 @@ canvas { pointer-events:none; position:absolute; inset:0; width:100%; height:100
 }
 @media (max-aspect-ratio: 4/5), (max-width: 540px) {
   header h1 { position:relative; left:auto; transform:none; min-width:0; margin-inline:8px; }
-  header a, .game-tools { flex:none; }
+  .game-tools { flex:none; }
 }
 @media (prefers-reduced-motion:reduce) {
   .railway :deep(*) { animation:none !important; transition:none !important; }

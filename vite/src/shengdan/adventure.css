@@ -195,18 +195,15 @@
 .topbar {
   z-index: 8;
   display: flex;
-  justify-content: space-between;
+  gap: 12px;
   align-items: center;
   position: relative;
   pointer-events: none;
-  padding-left: 56px;
 }
 .topbar > * {
   pointer-events: auto;
 }
 .topbar .home-link {
-  position: absolute;
-  transform: translateX(-56px);
   justify-content: center;
   width: 44px;
   padding: 0;
@@ -782,7 +779,7 @@ footer svg {
     padding-left: max(2.4vw, env(safe-area-inset-left));
   }
   .topbar {
-    padding-left: calc(56px + 1.2vw);
+    padding-left: 1.2vw;
   }
   .journey {
     gap: 1vw;
@@ -841,7 +838,7 @@ footer svg {
     padding-inline: max(var(--edge), env(safe-area-inset-left)) max(var(--edge), env(safe-area-inset-right));
   }
   .topbar {
-    padding-left: 56px;
+    padding-left: 0;
   }
   .weather-panel {
     position: relative;
@@ -930,7 +927,7 @@ footer svg {
     background-position: 39% center;
   }
   .topbar {
-    padding-left: calc(var(--edge) + 56px);
+    padding-left: var(--edge);
   }
   .brand {
     padding: 0 10px;

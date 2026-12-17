@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, ref, shallowReactive, shallowRef } from 'vue
 import confetti from 'canvas-confetti'
 import { useAudio } from '../game/useAudio'
 import FullscreenButton from '../FullscreenButton.vue'
+import GameNavigation from '../GameNavigation.vue'
 import Icon from '../game/GameIcon.vue'
 import IngredientArt from '../game/IngredientArt.vue'
 import Sweet from '../game/Piece.vue'
@@ -242,7 +243,9 @@ onBeforeUnmount(() => {
     <IngredientArt />
     <Storefront :view />
     <header>
-      <RouterLink class="round" to="/" aria-label="返回首页"><Icon name="home"/></RouterLink>
+      <GameNavigation>
+        <RouterLink class="round" to="/" aria-label="返回首页"><Icon name="home"/></RouterLink>
+      </GameNavigation>
       <Sign :shop />
       <div class="game-tools">
         <FullscreenButton class="round" />

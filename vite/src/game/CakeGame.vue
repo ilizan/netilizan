@@ -6,6 +6,7 @@ import { categories, labels, emptyCake, addIngredient } from './recipe'
 import IngredientArt from './IngredientArt.vue'
 import GameIcon from './GameIcon.vue'
 import FullscreenButton from '../FullscreenButton.vue'
+import GameNavigation from '../GameNavigation.vue'
 import Kitchen from './Kitchen.vue'
 import Bunny from './Bunny.vue'
 import Piece from './Piece.vue'
@@ -215,7 +216,9 @@ onBeforeUnmount(() => {
     <IngredientArt />
     <Kitchen />
     <header class="game-header">
-      <RouterLink class="small-control" to="/" aria-label="返回首页"><GameIcon name="home"/></RouterLink>
+      <GameNavigation>
+        <RouterLink class="small-control" to="/" aria-label="返回首页"><GameIcon name="home"/></RouterLink>
+      </GameNavigation>
       <h1><img src="./art/logo.svg" alt="小兔蛋糕屋" /></h1>
       <div class="game-tools">
         <FullscreenButton class="small-control" />

@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { createPond } from './pond'
 import FullscreenButton from '../FullscreenButton.vue'
+import GameNavigation from '../GameNavigation.vue'
 import { createPondSound } from './sound'
 import star from './art/star.svg'
 import flower from './art/lotus.webp'
@@ -127,11 +128,13 @@ onBeforeUnmount(() => {
         </span>
       </div>
     </header>
-    <RouterLink class="round home" to="/" aria-label="返回首页">
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M3 15 15 4q1-1 2 0l12 11M6 13v13q0 2 2 2h5v-8a3 3 0 0 1 6 0v8h5q2 0 2-2V13"/>
-      </svg>
-    </RouterLink>
+    <GameNavigation class="home" dark>
+      <RouterLink class="round" to="/" aria-label="返回首页">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M3 15 15 4q1-1 2 0l12 11M6 13v13q0 2 2 2h5v-8a3 3 0 0 1 6 0v8h5q2 0 2-2V13"/>
+        </svg>
+      </RouterLink>
+    </GameNavigation>
     <div class="game-tools">
       <FullscreenButton class="round" />
       <button class="round" :aria-label="muted ? '开启声音' : '关闭声音'" @click="toggleSound">

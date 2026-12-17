@@ -39,7 +39,7 @@
   border-radius: 50%; transition: transform .16s;
 }
 .small-control svg { width: 59%; display:block; }
-.small-control:last-child { color: #d76159; }
+.game-tools .small-control:last-child { color: #d76159; }
 .bakery .hint {
   display: flex; align-items: center; justify-content: center;
   gap: .5em; padding: .51em 1.15em;
@@ -248,7 +248,7 @@
     position: relative; left: auto; transform: none;
     min-width: 0; margin-inline: 8px;
   }
-  .game-header > a, .game-tools { flex: none; }
+  .game-tools { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bakery :deep(*) { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition:none !important; }

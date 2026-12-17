@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti'
 import { useSound } from '../play/useSound'
 import Icon from '../game/GameIcon.vue'
 import FullscreenButton from '../FullscreenButton.vue'
+import GameNavigation from '../GameNavigation.vue'
 import WingLibrary from './WingLibrary.vue'
 import Butterfly from './Butterfly.vue'
 import DewDrop from './DewDrop.vue'
@@ -174,7 +175,9 @@ onBeforeUnmount(() => {
     </div>
     <div v-if="phase==='win'" class="rainbow" aria-hidden="true" @pointerdown="guide" @pointermove="guide"></div>
     <header>
-      <RouterLink class="control" to="/" aria-label="返回首页"><Icon name="home"/></RouterLink>
+      <GameNavigation>
+        <RouterLink class="control" to="/" aria-label="返回首页"><Icon name="home"/></RouterLink>
+      </GameNavigation>
       <h1>彩蝶花园</h1>
       <div class="game-tools">
         <FullscreenButton class="control" />
