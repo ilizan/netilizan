@@ -1,10 +1,13 @@
 import { onBeforeUnmount, ref } from 'vue'
 import { createSounds } from './sounds'
 
-const voices = import.meta.glob('./voice/*.mp3', { eager: true, query: '?url', import: 'default' })
+const voices = {
+  ...import.meta.glob('./voice/{strawberry,blueberry,orange,cherry,kiwi}.mp3', { eager: true, query: '?inline', import: 'default' }),
+  ...import.meta.glob(['./voice/*.mp3', '!./voice/{strawberry,blueberry,orange,cherry,kiwi}.mp3'], { eager: true, query: '?url', import: 'default' }),
+}
 
-export function useAudio() {
-  const music = createSounds()
+export function useAudio(shop, clips = {}) {
+  const music = createSounds(shop)
   const voice = new Audio()
   const muted = ref(false)
   let started = false
@@ -23,7 +26,8 @@ export function useAudio() {
     if (effect) music.effect(effect)
     silence()
     if (!speech) return
-    voice.src = voices['./voice/' + speech + '.mp3']
+    const path = './voice/' + speech + '.mp3'
+    voice.src = clips[path] ?? voices[path]
     if (followUp) voice.onended = () => { delay = setTimeout(() => play(null, followUp), 500) }
     voice.play().catch(() => {})
   }

@@ -41,6 +41,24 @@ const router = createRouter({
       meta: { title: '小兔蛋糕屋 · ilizan' },
     },
     {
+      path: '/ice',
+      name: 'ice',
+      component: () => import('./treats/ice/Game.vue'),
+      meta: { title: '企鹅冰淇淋 · ilizan' },
+    },
+    {
+      path: '/pizza',
+      name: 'pizza',
+      component: () => import('./treats/pizza/Game.vue'),
+      meta: { title: '熊猫披萨店 · ilizan' },
+    },
+    {
+      path: '/juice',
+      name: 'juice',
+      component: () => import('./treats/juice/Game.vue'),
+      meta: { title: '小猫果汁吧 · ilizan' },
+    },
+    {
       path: '/shengdan',
       name: 'shengdan',
       component: () => import('./shengdan/ChristmasAdventure.vue'),

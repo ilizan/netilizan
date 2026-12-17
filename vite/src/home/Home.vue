@@ -5,6 +5,9 @@ import FullscreenButton from '../FullscreenButton.vue'
 import NightSky from './NightSky.vue'
 import Icon from '../Icon.vue'
 import cake from '../game/art/cake-icon.svg'
+import ice from '../treats/ice/icon.svg'
+import pizza from '../treats/pizza/icon.svg'
+import juice from '../treats/juice/icon.svg'
 import lotus from '../pond/art/lotus.webp'
 import tree from '../shengdan/art/tree.webp'
 import butterfly from '../garden/art/butterfly.svg'
@@ -13,8 +16,11 @@ import valley from '../shengdan/art/valley.webp'
 import glade from '../garden/art/glade.webp'
 
 const destinations = [
-  { name: 'shengdan', title: '圣诞奇遇记', icon: tree, background: valley },
   { name: 'cake', title: '小兔蛋糕屋', icon: cake },
+  { name: 'ice', title: '企鹅冰淇淋', icon: ice },
+  { name: 'pizza', title: '熊猫披萨店', icon: pizza },
+  { name: 'juice', title: '小猫果汁吧', icon: juice },
+  { name: 'shengdan', title: '圣诞奇遇记', icon: tree, background: valley },
   { name: 'pond', title: '月光荷塘', icon: lotus },
   { name: 'garden', title: '彩蝶花园', icon: butterfly, background: glade },
   { name: 'train', title: '拼拼小火车', icon: engine },
@@ -120,14 +126,15 @@ h1 {
 }
 nav, nav a, aside, button { display: inline-flex; align-items: center; justify-content: center; }
 nav {
-  width: min(96%, 750px);
-  flex-wrap: wrap;
+  display: inline-grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(96%, 952px);
   margin-top: clamp(14px, 3.8svh, 42px);
   gap: 14px;
 }
 nav a {
   -webkit-tap-highlight-color: transparent;
-  width: clamp(205px, 29vw, 228px);
+  min-width: 0;
   min-height: 60px;
   font-size: clamp(16px, 2.3vw, 18px);
   white-space:nowrap;
@@ -145,6 +152,12 @@ nav img { width:42px; height:42px; object-fit:contain; }
 .shengdan svg { color: #ffdf99; }
 .cake { color: #fff1f4; border-color: #ffbdcaad; }
 .cake svg { color: #ffbdca; }
+.ice { color: #f0faff; border-color: #a9dcffbd; }
+.ice svg { color: #a9dcff; }
+.pizza { color: #fff4e9; border-color: #ffab82cc; }
+.pizza svg { color: #ffab82; }
+.juice { color: #fffee4; border-color: #e0ee8bb8; }
+.juice svg { color: #e0ee8b; }
 .pond { color:#edffff; border-color:#95f4e1a6; }
 .pond svg { color:#95f4e1; }
 .garden { color:#fff1ff; border-color:#e3bdffcc; }
@@ -173,18 +186,31 @@ nav a.opening {
 @media (prefers-reduced-motion: reduce) {
   .loading::before { animation: none; }
 }
-@media (max-width: 680px) {
-  nav { width:min(95%,500px); gap:12px 8px; }
-  nav a { width:min(45vw,202px); gap:7px; padding:5px 6px; min-height:54px; font-size:clamp(14px,3.9vw,17px); letter-spacing:.03em; }
+@media (max-width: 940px) {
+  nav { width:95%; gap:12px 8px; }
+  nav a { gap:7px; padding:5px 6px; min-height:54px; font-size:clamp(14px,3.9vw,17px); letter-spacing:.03em; }
   nav img { width:clamp(32px,9.8vw,40px); height:auto; }
   nav svg { display:none; }
 }
+@media (max-width: 720px), (max-aspect-ratio: 4/5) {
+  section { top:clamp(15px, 50svh - 253px, 20%); }
+  nav { grid-template-columns: repeat(2, 1fr); max-width:480px; }
+}
 @media (max-height: 530px) {
-  section { top: 7%; }
-  nav { width: 95%; gap:8px; }
-  nav a { width:min(29vw,190px); min-height:46px; font-size:14px; padding:4px; gap:6px; }
+  section { top: 4%; }
+  .moon { width: 12svh; }
+  h1 { font-size: 14svh; margin-top: 1svh; }
+  nav { width: 95%; max-width:800px; gap:8px; }
+  nav a { min-height:46px; font-size:14px; padding:4px; gap:6px; }
   nav img { width:31px; height:31px; }
   nav svg { display:none; }
+  .status { margin-top:6px; }
+}
+@media (max-height: 530px) and (min-width: 536px) {
+  nav { grid-template-columns:repeat(4, 1fr); }
+}
+@media (max-width: 535px) and (max-height: 530px) {
+  main { min-height: 430px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   nav img { transition: transform .25s; }

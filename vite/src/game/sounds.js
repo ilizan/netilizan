@@ -15,7 +15,30 @@ const chords = {
 const bounce = [72, 76, 79, 81, 79, 76, 74, 67]
 const chimes = { tab: [76], undo: [76, 72], replay: [67, 72, 76], finish: [72, 76, 79, 84] }
 
-export function createSounds() {
+const songs = {
+  ice: [
+    ['C', 'C-ge-g'], ['F', 'a--g--'], ['Dm', 'f-d-f-'], ['G', 'g---ab'],
+    ['Am', 'C-ba-g'], ['F', 'f--a--'], ['G', 'g-d-ed'], ['C', 'c-----'],
+    ['F', 'a-C-D-'], ['Em', 'b--g--'], ['Dm', 'a-f-df'], ['C', 'e---g-'],
+    ['F', 'a-g-fa'], ['C', 'g-e-c-'], ['G', 'd-g-b-'], ['C', 'C-----'],
+  ],
+  pizza: [
+    ['C', 'c-e-gg'], ['G', 'd-g-b-'], ['C', 'C-g-ee'], ['G', 'd-----'],
+    ['Am', 'e-a-CC'], ['F', 'a-f-c-'], ['G', 'd-g-f-'], ['C', 'e--g--'],
+    ['F', 'f-a-C-'], ['C', 'ge-g--'], ['Dm', 'f-a-D-'], ['G', 'bg-b--'],
+    ['Am', 'C--a-g'], ['Dm', 'f-d-af'], ['G', 'g-f-d-'], ['C', 'c-----'],
+  ],
+  juice: [
+    ['F', 'a--f-a'], ['C', 'g-e-g-'], ['Dm', 'f--d-f'], ['G', 'g---ge'],
+    ['F', 'a--C-a'], ['C', 'g-ec--'], ['Dm', 'd-f-e-'], ['G', 'd-----'],
+    ['Am', 'a--C-D'], ['Em', 'b-g-e-'], ['F', 'a--g-f'], ['C', 'e---cd'],
+    ['Dm', 'f--a-f'], ['C', 'g--e-c'], ['G', 'd-g-b-'], ['C', 'C-----'],
+  ],
+}
+
+export function createSounds(shop) {
+  const score = songs[shop] ?? melody
+  const tempo = { ice: .3, pizza: .24, juice: .26 }[shop] ?? .27
   const sources = new Set()
   let context, output, breath, timer, sleep
   let next = 0, step = 0, fruit = 0
@@ -70,13 +93,13 @@ export function createSounds() {
     const now = context.currentTime
     next = Math.max(now, next)
     while (next < now + 0.25) {
-      const [chord, phrase] = melody[Math.floor(step / 6)]
+      const [chord, phrase] = score[Math.floor(step / 6)]
       const i = step % 6
       if (i === 0) note(chords[chord][0], next, 1.1, 0.044, 0, 'triangle')
       if (i === 2 || i === 4) note(chords[chord][i / 2], next, 0.55, 0.019, 0, 'triangle')
       if (phrase[i] !== '-') bell(pitches[phrase[i]], next, i % 2 ? 0.023 : 0.036)
-      next += 0.27
-      step = (step + 1) % (melody.length * 6)
+      next += tempo
+      step = (step + 1) % (score.length * 6)
     }
   }
 
@@ -97,6 +120,17 @@ export function createSounds() {
     } else if (name === 'blow') {
       puff(now, 0.7, 0.25)
       bell(79, now + 0.23, 0.047)
+    } else if (name === 'ice' || name === 'sip') {
+      for (const [i, key] of [67, 74, 79, 84].entries()) note(key, now + i * .083, .16, .073, 12)
+    } else if (name === 'juice') {
+      puff(now, .53, .095)
+      for (let i = 0; i < 4; i++) note(52 + i, now + .094 * i, .22, .04, 9, 'triangle')
+    } else if (name === 'pizza') {
+      puff(now, .5, .15)
+      for (const offset of [0, .09, .23]) note(59, now + offset, .09, .055, -8)
+    } else if (name === 'bell') {
+      bell(83, now, .093)
+      bell(88, now + .11, .061)
     } else if (name === 'eat') {
       for (const offset of [0, 0.18, 0.4]) {
         puff(now + offset, 0.16, 0.19)
