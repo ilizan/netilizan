@@ -224,7 +224,7 @@ nav a.opening {
   nav a:hover img { transform: rotate(-9deg) scale(1.14); }
 }
 aside { position: absolute; right: max(2vw, env(safe-area-inset-right)); bottom: max(2vh, env(safe-area-inset-bottom)); color: #e6eeffcc; }
-aside button { width: 44px; height: 44px; }
+aside button { width: 44px; height: 44px; filter: drop-shadow(0 1px 3px #061332); }
 button:hover { color: white; }
 @media (max-aspect-ratio: 6/5) {
   main { background-size: 150% 100%; }

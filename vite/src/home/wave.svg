@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 200" preserveAspectRatio="none">
+  <linearGradient id="water" x2="0" y2="1">
+    <stop stop-color="#8adfff" stop-opacity=".84"/>
+    <stop offset="1" stop-color="#2356ba" stop-opacity=".46"/>
+  </linearGradient>
+  <path d="M-350 50Q-175 130 0 50T350 50T700 50T1050 50V200H-350Z" fill="url(#water)"/>
+  <path d="M-350 50Q-175 130 0 50T350 50T700 50T1050 50" fill="none" stroke="#e5faff" stroke-width="4"/>
+</svg>
